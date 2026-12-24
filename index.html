@@ -111,7 +111,7 @@
   .collage{margin-top:52px;display:flex;height:600px}
   .collage-panel{position:relative;flex:1 1 0;min-width:0;overflow:hidden;cursor:pointer;transition:flex .7s cubic-bezier(.22,.8,.24,1)}
   .collage-panel:hover,.collage-panel.activo{flex:1.9 1 0}
-  .collage-foto{position:absolute;inset:0;background-size:cover;background-position:center;filter:grayscale(1) brightness(.72);transition:filter .7s ease,transform .7s ease}
+  .collage-foto{position:absolute;inset:0;background-size:cover;background-position:72% center;filter:grayscale(1) brightness(.72);transition:filter .7s ease,transform .7s ease}
   .collage-foto.alt{opacity:0;transition:opacity .7s ease}
   .collage-panel:hover .collage-foto,.collage-panel.activo .collage-foto{filter:grayscale(1) brightness(1)}
   .collage-panel:hover .collage-foto.alt{opacity:1}
@@ -120,7 +120,7 @@
   .collage-encabina{display:none;align-items:center;gap:9px;margin-bottom:12px;padding:7px 16px;border:2px solid #fff;border-radius:999px;font-size:14px;font-weight:600;background:rgba(0,0,0,.3)}
   .collage-panel.activo .collage-encabina{display:inline-flex}
   .collage-encabina .punto-rojo{width:11px;height:11px}
-  .collage-nombre{font-size:30px;font-weight:300;letter-spacing:-.02em;line-height:1.08;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 16px rgba(0,0,0,.7)}
+  .collage-nombre{font-size:27px;font-weight:300;letter-spacing:-.02em;line-height:1.08;text-shadow:0 2px 16px rgba(0,0,0,.7)}
   .collage-programa{margin-top:6px;font-size:19px;color:#eee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease}
   .collage-horario{margin-top:3px;font-size:16px;color:#c9c9c9;white-space:nowrap;opacity:0;transform:translateY(8px);transition:opacity .5s ease .05s,transform .5s ease .05s}
   .collage-panel:hover .collage-programa,.collage-panel.activo .collage-programa,
@@ -485,7 +485,7 @@
         '<div class="collage-velo"></div>' +
         '<div class="collage-info">' +
           '<span class="collage-encabina"><span class="punto-rojo"></span>En cabina</span>' +
-          '<div class="collage-nombre">' + dj.nombre + '</div>' +
+          '<div class="collage-nombre">' + dj.nombre.replace(' ', '<br>') + '</div>' +
           '<div class="collage-programa">Con <em>' + dj.programa + '</em></div>' +
           '<div class="collage-horario">' + dj.horario + ' Col/Per/Ecu</div>' +
         '</div></article>';

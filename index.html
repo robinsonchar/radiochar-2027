@@ -227,7 +227,7 @@
   // Regla aprobada: «Está presentando:» se reduce sola cuando el programa es largo.
   function ajustarPresenta(){
     var el = document.getElementById("djPresenta");
-    var maxAncho = Math.min(window.innerWidth - 128, 760);
+    var maxAncho = Math.min(window.innerWidth - 468, 760);
     if (esMovil()) maxAncho = window.innerWidth - 44;
     var tamano = esMovil() ? 28 : 42;
     el.style.fontSize = tamano + "px";

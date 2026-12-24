@@ -379,64 +379,6 @@
   </div>
 </section>
 <script src="https://cast2.my-control-panel.com/system/request.js">
-  /* ===== Pide tu canción ===== */
-  (function(){
-    var buscador = document.getElementById("pide-buscador");
-    var resultados = document.getElementById("pide-resultados");
-    var paso2 = document.getElementById("pide-paso2");
-    var temporizador = null;
-    buscador.addEventListener("input", function(){
-      clearTimeout(temporizador);
-      var termino = buscador.value.trim();
-      if (termino.length < 3){ resultados.innerHTML = ""; return; }
-      temporizador = setTimeout(function(){
-        fetch("https://itunes.apple.com/search?term=" + encodeURIComponent(termino) + "&media=music&entity=song&limit=6")
-          .then(function(r){ return r.json(); })
-          .then(function(d){
-            resultados.innerHTML = "";
-            (d.results || []).forEach(function(t){
-              var item = document.createElement("div");
-              item.className = "pide-item";
-              item.innerHTML = '<img alt=""><div><div class="pide-item-titulo"></div><div class="pide-item-artista"></div></div>';
-              item.querySelector("img").src = t.artworkUrl100 || "";
-              item.querySelector(".pide-item-titulo").textContent = t.trackName;
-              item.querySelector(".pide-item-artista").textContent = t.artistName;
-              item.addEventListener("click", function(){ elegir(t); });
-              resultados.appendChild(item);
-            });
-          }).catch(function(){});
-      }, 450);
-    });
-    function elegir(t){
-      document.querySelector('input[name="request[artist]"]').value = t.artistName;
-      document.querySelector('input[name="request[title]"]').value = t.trackName;
-      document.getElementById("pide-sel-foto").src = t.artworkUrl100 ? t.artworkUrl100.replace("100x100bb","300x300bb") : "";
-      document.getElementById("pide-sel-titulo").textContent = t.trackName;
-      document.getElementById("pide-sel-artista").textContent = t.artistName;
-      document.getElementById("pide-mensaje").textContent = "";
-      resultados.innerHTML = "";
-      buscador.style.display = "none";
-      paso2.style.display = "block";
-    }
-    document.getElementById("pide-cambiar").addEventListener("click", function(){
-      paso2.style.display = "none";
-      buscador.style.display = "block";
-      buscador.value = "";
-      buscador.focus();
-    });
-    document.getElementById("pide-enviar").addEventListener("click", function(){
-      document.querySelector('input[name="request[sender]"]').value = document.getElementById("pide-nombre").value;
-      document.querySelector('input[name="request[dedication]"]').value = document.getElementById("pide-dedicado").value;
-      document.querySelector('input[name="request[email]"]').value = document.getElementById("pide-email").value;
-      document.getElementById("pide-mensaje").textContent = "Enviando tu pedido…";
-      document.getElementById("realSubmitBtn").click();
-    });
-    var resultadoCentova = document.getElementById("centovaResult");
-    new MutationObserver(function(){
-      var texto = resultadoCentova.textContent.trim();
-      if (texto) document.getElementById("pide-mensaje").textContent = texto;
-    }).observe(resultadoCentova, {childList:true, subtree:true, characterData:true});
-  })();
 </script>
 
 <section class="en-construccion">
@@ -909,6 +851,65 @@
     var sc = document.createElement("script");
     sc.src = "https://blog.radiochar.com/feeds/posts/default?alt=json-in-script&max-results=1&callback=pintarBlog";
     document.body.appendChild(sc);
+  })();
+
+  /* ===== Pide tu canción ===== */
+  (function(){
+    var buscador = document.getElementById("pide-buscador");
+    var resultados = document.getElementById("pide-resultados");
+    var paso2 = document.getElementById("pide-paso2");
+    var temporizador = null;
+    buscador.addEventListener("input", function(){
+      clearTimeout(temporizador);
+      var termino = buscador.value.trim();
+      if (termino.length < 3){ resultados.innerHTML = ""; return; }
+      temporizador = setTimeout(function(){
+        fetch("https://itunes.apple.com/search?term=" + encodeURIComponent(termino) + "&media=music&entity=song&limit=6")
+          .then(function(r){ return r.json(); })
+          .then(function(d){
+            resultados.innerHTML = "";
+            (d.results || []).forEach(function(t){
+              var item = document.createElement("div");
+              item.className = "pide-item";
+              item.innerHTML = '<img alt=""><div><div class="pide-item-titulo"></div><div class="pide-item-artista"></div></div>';
+              item.querySelector("img").src = t.artworkUrl100 || "";
+              item.querySelector(".pide-item-titulo").textContent = t.trackName;
+              item.querySelector(".pide-item-artista").textContent = t.artistName;
+              item.addEventListener("click", function(){ elegir(t); });
+              resultados.appendChild(item);
+            });
+          }).catch(function(){});
+      }, 450);
+    });
+    function elegir(t){
+      document.querySelector('input[name="request[artist]"]').value = t.artistName;
+      document.querySelector('input[name="request[title]"]').value = t.trackName;
+      document.getElementById("pide-sel-foto").src = t.artworkUrl100 ? t.artworkUrl100.replace("100x100bb","300x300bb") : "";
+      document.getElementById("pide-sel-titulo").textContent = t.trackName;
+      document.getElementById("pide-sel-artista").textContent = t.artistName;
+      document.getElementById("pide-mensaje").textContent = "";
+      resultados.innerHTML = "";
+      buscador.style.display = "none";
+      paso2.style.display = "block";
+    }
+    document.getElementById("pide-cambiar").addEventListener("click", function(){
+      paso2.style.display = "none";
+      buscador.style.display = "block";
+      buscador.value = "";
+      buscador.focus();
+    });
+    document.getElementById("pide-enviar").addEventListener("click", function(){
+      document.querySelector('input[name="request[sender]"]').value = document.getElementById("pide-nombre").value;
+      document.querySelector('input[name="request[dedication]"]').value = document.getElementById("pide-dedicado").value;
+      document.querySelector('input[name="request[email]"]').value = document.getElementById("pide-email").value;
+      document.getElementById("pide-mensaje").textContent = "Enviando tu pedido…";
+      document.getElementById("realSubmitBtn").click();
+    });
+    var resultadoCentova = document.getElementById("centovaResult");
+    new MutationObserver(function(){
+      var texto = resultadoCentova.textContent.trim();
+      if (texto) document.getElementById("pide-mensaje").textContent = texto;
+    }).observe(resultadoCentova, {childList:true, subtree:true, characterData:true});
   })();
 </script>
 </body>

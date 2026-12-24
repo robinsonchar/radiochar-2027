@@ -110,7 +110,7 @@
   <div class="dj-info">
     <span class="pastilla pastilla-borde"><span class="punto-rojo"></span>En cabina</span>
     <h1 class="dj-nombre" id="djNombre">Radiochar</h1>
-    <div class="dj-presenta" id="djPresenta">En Radiochar</div>
+    <div class="dj-presenta" id="djPresenta">Con Radiochar</div>
     <div class="dj-horario" id="djHorario">--:-- - --:-- Col/Per/Ecu</div>
     <div class="dj-subtitulo" id="djSubtitulo">Éxitos de los 80s y 90s</div>
   </div>
@@ -136,7 +136,7 @@
     <svg class="icono-silencio" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4-2.7-2.7z"/></svg>
   </button>
 
-  <div class="ecualizador" id="ecualizador" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="ecualizador" id="ecualizador" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 
   <audio id="radio" preload="auto" crossorigin="anonymous" src="https://cast2.my-control-panel.com/proxy/robinson/stream"></audio>
 </header>
@@ -206,7 +206,7 @@
   function pintarDJ(dj){
     document.getElementById("djNombre").innerHTML = dj.nombre.replace(" ", "<br>");
     document.getElementById("djHorario").textContent = dj.horario + " Col/Per/Ecu";
-    document.getElementById("djPresenta").textContent = "En " + dj.programa;
+    document.getElementById("djPresenta").textContent = "Con " + dj.programa;
     document.getElementById("djSubtitulo").textContent = dj.subtitulo;
     ajustarPresenta();
   }

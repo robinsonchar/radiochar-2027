@@ -184,14 +184,15 @@
 
   /* ============ COMUNIDAD Y FOOTER ============ */
   .comunidad{background:#0a0a0a;padding:96px 64px;border-top:1px solid rgba(255,255,255,.07)}
-  .comunidad-interior{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 420px;gap:64px;align-items:center}
+  .comunidad-interior{max-width:1280px;margin:0 auto}
   .comunidad h2{margin-top:16px;font-size:clamp(36px,4.4vw,64px);font-weight:300;letter-spacing:-.03em;line-height:1.05}
   .comunidad h2 em{font-style:italic}
   .comunidad-texto{margin-top:24px;font-size:19px;line-height:1.6;color:#c9c9c9;max-width:520px}
   .comunidad-botones{margin-top:36px;display:flex;gap:16px;flex-wrap:wrap}
   .comunidad-boton{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;border:2px solid #fff;border-radius:999px;color:#fff;text-decoration:none;font-size:17px;font-weight:600;transition:background .3s,color .3s}
   .comunidad-boton:hover{background:#fff;color:#000}
-  .comunidad-chat{width:100%;height:420px;border:1px solid rgba(255,255,255,.3);background:#111}
+  .comunidad-chat{display:none;width:100%;max-width:720px;height:420px;margin-top:36px;border:1px solid rgba(255,255,255,.3);background:#111}
+  button.comunidad-boton{background:transparent;font-family:inherit;cursor:pointer}
   .footer{background:#000;padding:56px 64px 44px;border-top:1px solid rgba(255,255,255,.1)}
   .footer-interior{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
   .footer-logo{font-size:34px;font-weight:800;letter-spacing:-.02em}
@@ -417,9 +418,10 @@
         <a class="comunidad-boton" href="https://www.facebook.com/Radiochar/" target="_blank" rel="noopener">Facebook</a>
         <a class="comunidad-boton" href="https://x.com/radiocharonline" target="_blank" rel="noopener">X</a>
         <a class="comunidad-boton" href="https://blog.radiochar.com/" target="_blank" rel="noopener">Blog</a>
+        <button class="comunidad-boton" id="abrir-chat" type="button">Abrir chat</button>
       </div>
+      <iframe class="comunidad-chat" id="chat-en-vivo" title="Chat en vivo de Radiochar"></iframe>
     </div>
-    <iframe class="comunidad-chat" src="https://my.cbox.ws/Radiochar" title="Chat en vivo de Radiochar" loading="lazy"></iframe>
   </div>
 </section>
 <footer class="footer">
@@ -1020,6 +1022,18 @@
     });
   })();
   document.getElementById("footer-ano").textContent = new Date().getFullYear();
+
+  document.getElementById("abrir-chat").addEventListener("click", function(){
+    var chat = document.getElementById("chat-en-vivo");
+    if (chat.style.display === "block"){
+      chat.style.display = "none";
+      this.textContent = "Abrir chat";
+    } else {
+      if (!chat.src) chat.src = "https://my.cbox.ws/Radiochar";
+      chat.style.display = "block";
+      this.textContent = "Cerrar chat";
+    }
+  });
 </script>
 </body>
 </html>

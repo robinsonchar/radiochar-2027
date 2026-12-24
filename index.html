@@ -139,6 +139,20 @@
   .blog-resumen{margin-top:18px;font-size:18px;line-height:1.55;color:#c9c9c9;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
   .blog-leer{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:12px 26px;border:2px solid #fff;border-radius:999px;font-size:16px;font-weight:600;transition:background .3s,color .3s}
   .blog-tarjeta:hover .blog-leer{background:#fff;color:#000}
+
+  /* ============ SABÍAS QUE ============ */
+  .sabias{background:#0a0a0a;padding:96px 64px;border-top:1px solid rgba(255,255,255,.07)}
+  .sabias-interior{max-width:1280px;margin:0 auto}
+  .sabias h2{margin-top:16px;font-size:clamp(36px,4.4vw,64px);font-weight:300;letter-spacing:-.03em;line-height:1.05}
+  .sabias h2 em{font-style:italic}
+  .sabias-tarjeta{margin-top:52px;display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:center}
+  .sabias-portada{width:340px;height:340px;object-fit:cover;border:1px solid rgba(255,255,255,.35);background:#111}
+  .sabias-cancion{font-size:clamp(28px,3vw,44px);font-weight:300;letter-spacing:-.02em;line-height:1.15}
+  .sabias-artista{margin-top:10px;font-size:21px;color:#ddd}
+  .sabias-meta{margin-top:6px;font-size:16px;color:#999}
+  .sabias-texto{margin-top:22px;font-size:19px;line-height:1.6;color:#d8d8d8;max-width:760px}
+  .sabias-fuente{display:inline-block;margin-top:24px;font-size:15px;color:#aaa;text-decoration:underline;text-underline-offset:4px}
+  .sabias-fuente:hover{color:#fff}
   .en-construccion{padding:90px 64px;background:#050505;text-align:center}
   .en-construccion h2{font-size:clamp(30px,4vw,54px);font-weight:800;letter-spacing:-.03em}
   .en-construccion p{margin-top:16px;color:#bbb;font-size:19px}
@@ -189,6 +203,9 @@
     .collage-programa,.collage-horario{opacity:1;transform:none}
     .blog{padding:64px 22px}
     .blog-tarjeta{grid-template-columns:1fr;gap:28px;margin-top:38px}
+    .sabias{padding:64px 22px}
+    .sabias-tarjeta{grid-template-columns:1fr;gap:28px;margin-top:38px}
+    .sabias-portada{width:220px;height:220px}
     .en-construccion{padding:64px 24px}
   }
 </style>
@@ -279,6 +296,23 @@
         <span class="blog-leer">Leer la historia →</span>
       </div>
     </a>
+  </div>
+</section>
+
+<section class="sabias" id="sabias">
+  <div class="sabias-interior">
+    <span class="ultimas-etiqueta"><span class="punto-rojo"></span>El dato del día</span>
+    <h2>Sabías <em>que…</em></h2>
+    <div class="sabias-tarjeta">
+      <img class="sabias-portada" id="sabias-portada" alt="Portada de la canción del dato del día">
+      <div>
+        <div class="sabias-cancion" id="sabias-cancion">Cargando el dato de hoy…</div>
+        <div class="sabias-artista" id="sabias-artista"></div>
+        <div class="sabias-meta" id="sabias-meta"></div>
+        <p class="sabias-texto" id="sabias-texto"></p>
+        <a class="sabias-fuente" id="sabias-fuente" href="https://es.wikipedia.org/" target="_blank" rel="noopener" style="display:none">Fuente: Wikipedia</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -603,9 +637,65 @@
       setTimeout(function(){ portadaItunes(img, img.dataset.artista, img.dataset.titulo, fila.querySelector(".top10-ano")); }, idx * 180);
     });
   }
+
+  /* ===== Sabías que: dato del día desde la base de canciones + Wikipedia ===== */
+  function truncarFrase(texto, max){
+    if (!texto || texto.length <= max) return texto || "";
+    var corte = texto.slice(0, max);
+    var punto = corte.lastIndexOf(". ");
+    return (punto > 120 ? corte.slice(0, punto + 1) : corte.trim() + "…");
+  }
+  function pintarSabias(canciones){
+    var hoy = new Date(new Date().toLocaleString("en-US", {timeZone:"America/Bogota"}));
+    var dia = Math.floor(Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()) / 86400000);
+    var indice = Math.abs((dia * 2654435761) % canciones.length);
+    var c = canciones[indice];
+    document.getElementById("sabias-cancion").textContent = c.title;
+    document.getElementById("sabias-artista").textContent = c.artist;
+    var img = document.getElementById("sabias-portada");
+    var meta = document.getElementById("sabias-meta");
+    fetch("https://itunes.apple.com/search?term=" + encodeURIComponent(c.artist + " " + c.title) + "&media=music&limit=1")
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        var t = d.results && d.results[0];
+        if (!t) return;
+        if (t.artworkUrl100) img.src = t.artworkUrl100.replace("100x100bb", "600x600bb");
+        var partes = [];
+        if (t.collectionName) partes.push(t.collectionName);
+        if (t.releaseDate) partes.push(t.releaseDate.slice(0,4));
+        meta.textContent = partes.join(" · ");
+      }).catch(function(){});
+    function resumenWiki(consulta, esArtista){
+      return fetch("https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=" + encodeURIComponent(consulta) + "&format=json&origin=*")
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          var hits = d.query && d.query.search;
+          if (!hits || !hits.length) return null;
+          return fetch("https://es.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(hits[0].title))
+            .then(function(r){ return r.json(); })
+            .then(function(s){
+              if (!s.extract) return null;
+              return {texto:(esArtista ? "Sobre el artista: " : "") + truncarFrase(s.extract, 520),
+                      url:(s.content_urls && s.content_urls.desktop && s.content_urls.desktop.page) || ""};
+            });
+        }).catch(function(){ return null; });
+    }
+    resumenWiki(c.artist + " " + c.title, false).then(function(res){
+      return res || resumenWiki(c.artist, true);
+    }).then(function(res){
+      var texto = document.getElementById("sabias-texto");
+      var fuente = document.getElementById("sabias-fuente");
+      if (res){
+        texto.textContent = res.texto;
+        if (res.url){ fuente.href = res.url; fuente.style.display = "inline-block"; }
+      } else {
+        texto.textContent = "Un clásico de la programación de Radiochar.";
+      }
+    });
+  }
   fetch("https://robinsonchar.github.io/radiochar-bd/LISTADO%20COMPLETO%20DE%20CANCIONES%20DE%20RADIOCHAR.json")
     .then(function(r){ return r.json(); })
-    .then(function(d){ if (Array.isArray(d) && d.length) pintarTop10(d); })
+    .then(function(d){ if (Array.isArray(d) && d.length){ pintarTop10(d); pintarSabias(d); } })
     .catch(function(){
       document.getElementById("top10Fecha").textContent = "El conteo no cargó. Recarga la página para intentarlo de nuevo.";
     });

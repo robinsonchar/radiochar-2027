@@ -153,6 +153,34 @@
   .sabias-texto{margin-top:22px;font-size:19px;line-height:1.6;color:#d8d8d8;max-width:760px}
   .sabias-fuente{display:inline-block;margin-top:24px;font-size:15px;color:#aaa;text-decoration:underline;text-underline-offset:4px}
   .sabias-fuente:hover{color:#fff}
+
+  /* ============ PIDE TU CANCIÓN ============ */
+  .pide{background:#050505;padding:96px 64px;border-top:1px solid rgba(255,255,255,.07)}
+  .pide-interior{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px}
+  .pide h2{margin-top:16px;font-size:clamp(36px,4.4vw,64px);font-weight:300;letter-spacing:-.03em;line-height:1.05}
+  .pide h2 em{font-style:italic}
+  .pide-texto{margin-top:24px;font-size:19px;line-height:1.6;color:#c9c9c9;max-width:480px}
+  .pide-buscador{width:100%;box-sizing:border-box;padding:20px 26px;font-size:20px;font-family:inherit;color:#fff;background:transparent;border:2px solid rgba(255,255,255,.4);border-radius:999px;outline:none;transition:border-color .3s}
+  .pide-buscador:focus{border-color:#fff}
+  .pide-buscador::placeholder{color:#888}
+  .pide-resultados{margin-top:18px;display:flex;flex-direction:column}
+  .pide-item{display:flex;align-items:center;gap:18px;padding:12px 10px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.08);transition:background .25s}
+  .pide-item:hover{background:rgba(255,255,255,.05)}
+  .pide-item img{width:56px;height:56px;object-fit:cover;border:1px solid rgba(255,255,255,.3)}
+  .pide-item-titulo{font-size:19px;font-weight:500}
+  .pide-item-artista{font-size:16px;color:#aaa;margin-top:2px}
+  .pide-paso2{display:none;margin-top:8px}
+  .pide-seleccion{display:flex;align-items:center;gap:18px;padding:16px;border:1px solid rgba(255,255,255,.35)}
+  .pide-seleccion img{width:64px;height:64px;object-fit:cover}
+  .pide-cambiar{margin-left:auto;background:none;border:none;color:#aaa;font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;font-family:inherit}
+  .pide-cambiar:hover{color:#fff}
+  .pide-campo{width:100%;box-sizing:border-box;margin-top:16px;padding:16px 22px;font-size:17px;font-family:inherit;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.3);border-radius:999px;outline:none}
+  .pide-campo:focus{border-color:#fff}
+  .pide-campo::placeholder{color:#888}
+  .pide-enviar{margin-top:22px;padding:16px 38px;font-size:17px;font-weight:600;font-family:inherit;color:#000;background:#fff;border:2px solid #fff;border-radius:999px;cursor:pointer;transition:background .3s,color .3s}
+  .pide-enviar:hover{background:transparent;color:#fff}
+  .pide-mensaje{margin-top:18px;font-size:17px;color:#ddd;min-height:24px}
+  #realCentovaForm{display:none}
   .en-construccion{padding:90px 64px;background:#050505;text-align:center}
   .en-construccion h2{font-size:clamp(30px,4vw,54px);font-weight:800;letter-spacing:-.03em}
   .en-construccion p{margin-top:16px;color:#bbb;font-size:19px}
@@ -206,6 +234,8 @@
     .sabias{padding:64px 22px}
     .sabias-tarjeta{grid-template-columns:1fr;gap:28px;margin-top:38px}
     .sabias-portada{width:220px;height:220px}
+    .pide{padding:64px 22px}
+    .pide-interior{grid-template-columns:1fr;gap:36px}
     .en-construccion{padding:64px 24px}
   }
 </style>
@@ -315,6 +345,99 @@
     </div>
   </div>
 </section>
+
+<section class="pide" id="pide">
+  <div class="pide-interior">
+    <div>
+      <span class="ultimas-etiqueta"><span class="punto-rojo"></span>Tu turno</span>
+      <h2>Pide tu <em>canción</em></h2>
+      <p class="pide-texto">Busca tu clásico favorito de los 80s y 90s, elige la canción y mándanos tu pedido. Si está en nuestra biblioteca, sonará en la programación.</p>
+    </div>
+    <div>
+      <input class="pide-buscador" id="pide-buscador" type="text" placeholder="Busca una canción o artista…" autocomplete="off">
+      <div class="pide-resultados" id="pide-resultados"></div>
+      <div class="pide-paso2" id="pide-paso2">
+        <div class="pide-seleccion">
+          <img id="pide-sel-foto" alt="Portada de la canción elegida">
+          <div>
+            <div class="pide-item-titulo" id="pide-sel-titulo"></div>
+            <div class="pide-item-artista" id="pide-sel-artista"></div>
+          </div>
+          <button class="pide-cambiar" id="pide-cambiar" type="button">Cambiar</button>
+        </div>
+        <input class="pide-campo" id="pide-nombre" type="text" maxlength="127" placeholder="Tu nombre (opcional)">
+        <input class="pide-campo" id="pide-dedicado" type="text" maxlength="127" placeholder="Dedicado para (opcional)">
+        <input class="pide-campo" id="pide-email" type="email" maxlength="127" placeholder="Tu email (opcional)">
+        <button class="pide-enviar" id="pide-enviar" type="button">Enviar pedido</button>
+        <div class="pide-mensaje" id="pide-mensaje"></div>
+      </div>
+      <form class="cc_request_form" data-username="robinson" id="realCentovaForm">
+        <div data-type="result" id="centovaResult"></div>
+        <input type="text" name="request[artist]"><input type="text" name="request[title]"><input type="text" name="request[dedication]"><input type="text" name="request[sender]"><input type="text" name="request[email]"><input type="button" value="Enviar" data-type="submit" id="realSubmitBtn">
+      </form>
+    </div>
+  </div>
+</section>
+<script src="https://cast2.my-control-panel.com/system/request.js">
+  /* ===== Pide tu canción ===== */
+  (function(){
+    var buscador = document.getElementById("pide-buscador");
+    var resultados = document.getElementById("pide-resultados");
+    var paso2 = document.getElementById("pide-paso2");
+    var temporizador = null;
+    buscador.addEventListener("input", function(){
+      clearTimeout(temporizador);
+      var termino = buscador.value.trim();
+      if (termino.length < 3){ resultados.innerHTML = ""; return; }
+      temporizador = setTimeout(function(){
+        fetch("https://itunes.apple.com/search?term=" + encodeURIComponent(termino) + "&media=music&entity=song&limit=6")
+          .then(function(r){ return r.json(); })
+          .then(function(d){
+            resultados.innerHTML = "";
+            (d.results || []).forEach(function(t){
+              var item = document.createElement("div");
+              item.className = "pide-item";
+              item.innerHTML = '<img alt=""><div><div class="pide-item-titulo"></div><div class="pide-item-artista"></div></div>';
+              item.querySelector("img").src = t.artworkUrl100 || "";
+              item.querySelector(".pide-item-titulo").textContent = t.trackName;
+              item.querySelector(".pide-item-artista").textContent = t.artistName;
+              item.addEventListener("click", function(){ elegir(t); });
+              resultados.appendChild(item);
+            });
+          }).catch(function(){});
+      }, 450);
+    });
+    function elegir(t){
+      document.querySelector('input[name="request[artist]"]').value = t.artistName;
+      document.querySelector('input[name="request[title]"]').value = t.trackName;
+      document.getElementById("pide-sel-foto").src = t.artworkUrl100 ? t.artworkUrl100.replace("100x100bb","300x300bb") : "";
+      document.getElementById("pide-sel-titulo").textContent = t.trackName;
+      document.getElementById("pide-sel-artista").textContent = t.artistName;
+      document.getElementById("pide-mensaje").textContent = "";
+      resultados.innerHTML = "";
+      buscador.style.display = "none";
+      paso2.style.display = "block";
+    }
+    document.getElementById("pide-cambiar").addEventListener("click", function(){
+      paso2.style.display = "none";
+      buscador.style.display = "block";
+      buscador.value = "";
+      buscador.focus();
+    });
+    document.getElementById("pide-enviar").addEventListener("click", function(){
+      document.querySelector('input[name="request[sender]"]').value = document.getElementById("pide-nombre").value;
+      document.querySelector('input[name="request[dedication]"]').value = document.getElementById("pide-dedicado").value;
+      document.querySelector('input[name="request[email]"]').value = document.getElementById("pide-email").value;
+      document.getElementById("pide-mensaje").textContent = "Enviando tu pedido…";
+      document.getElementById("realSubmitBtn").click();
+    });
+    var resultadoCentova = document.getElementById("centovaResult");
+    new MutationObserver(function(){
+      var texto = resultadoCentova.textContent.trim();
+      if (texto) document.getElementById("pide-mensaje").textContent = texto;
+    }).observe(resultadoCentova, {childList:true, subtree:true, characterData:true});
+  })();
+</script>
 
 <section class="en-construccion">
   <h2>RADIOCHAR 2027 en construcción</h2>

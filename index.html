@@ -367,7 +367,7 @@
         </div>
         <input class="pide-campo" id="pide-nombre" type="text" maxlength="127" placeholder="Tu nombre (opcional)">
         <input class="pide-campo" id="pide-dedicado" type="text" maxlength="127" placeholder="Dedicado para (opcional)">
-        <input class="pide-campo" id="pide-email" type="email" maxlength="127" placeholder="Tu email (opcional)">
+        <input class="pide-campo" id="pide-email" type="email" maxlength="127" placeholder="Tu email (obligatorio para Centova)">
         <button class="pide-enviar" id="pide-enviar" type="button">Enviar pedido</button>
         <div class="pide-mensaje" id="pide-mensaje"></div>
       </div>
@@ -899,17 +899,45 @@
       buscador.focus();
     });
     document.getElementById("pide-enviar").addEventListener("click", function(){
-      document.querySelector('input[name="request[sender]"]').value = document.getElementById("pide-nombre").value;
-      document.querySelector('input[name="request[dedication]"]').value = document.getElementById("pide-dedicado").value;
-      document.querySelector('input[name="request[email]"]').value = document.getElementById("pide-email").value;
-      document.getElementById("pide-mensaje").textContent = "Enviando tu pedido…";
-      document.getElementById("realSubmitBtn").click();
+      var mensaje = document.getElementById("pide-mensaje");
+      var email = document.getElementById("pide-email").value.trim();
+      if (!/^[\w.%+\-]{1,64}@[A-Z0-9][A-Z0-9.\-]{0,253}[A-Z0-9]\.[A-Z]{2,16}$/i.test(email)){
+        mensaje.textContent = "Centova exige un email válido para aceptar el pedido. Escríbelo y vuelve a enviar.";
+        document.getElementById("pide-email").focus();
+        return;
+      }
+      var boton = document.getElementById("pide-enviar");
+      boton.disabled = true;
+      mensaje.textContent = "Enviando tu pedido…";
+      var callback = "respuestaPedido" + Date.now();
+      var listo = false;
+      window[callback] = function(datos){
+        listo = true;
+        boton.disabled = false;
+        if (datos && datos.data && datos.data[0]) mensaje.textContent = datos.data[0];
+        else if (datos && datos.type === "error") mensaje.textContent = "Centova no aceptó el pedido en este momento. Inténtalo de nuevo en unos minutos.";
+        else mensaje.textContent = "Pedido enviado.";
+        delete window[callback];
+      };
+      var parametros = new URLSearchParams({
+        m: "request.submit", username: "robinson",
+        artist: document.querySelector('input[name="request[artist]"]').value,
+        title: document.querySelector('input[name="request[title]"]').value,
+        sender: document.getElementById("pide-nombre").value,
+        email: email,
+        dedi: document.getElementById("pide-dedicado").value,
+        callback: callback
+      });
+      var sc = document.createElement("script");
+      sc.src = "https://cast2.my-control-panel.com/external/rpc.php?" + parametros.toString();
+      sc.onerror = function(){
+        if (!listo){ boton.disabled = false; mensaje.textContent = "No se pudo contactar a Centova. Revisa tu conexión e inténtalo de nuevo."; }
+      };
+      document.body.appendChild(sc);
+      setTimeout(function(){
+        if (!listo){ boton.disabled = false; mensaje.textContent = "Centova no respondió. El pedido pudo no registrarse; inténtalo de nuevo."; }
+      }, 20000);
     });
-    var resultadoCentova = document.getElementById("centovaResult");
-    new MutationObserver(function(){
-      var texto = resultadoCentova.textContent.trim();
-      if (texto) document.getElementById("pide-mensaje").textContent = texto;
-    }).observe(resultadoCentova, {childList:true, subtree:true, characterData:true});
   })();
 </script>
 </body>

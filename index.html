@@ -63,7 +63,7 @@
   .al-aire{
     position:absolute;top:0;right:0;bottom:0;width:var(--panel-ancho);z-index:4;
     display:flex;flex-direction:column;align-items:center;
-    padding:44px 36px 44px;text-align:center;
+    padding:92px 36px 44px;text-align:center;
     background:linear-gradient(to right,rgba(0,0,0,0) 0%,rgba(0,0,0,.55) 26%,rgba(0,0,0,.82) 60%);
   }
   
@@ -84,12 +84,12 @@
   }
   .cancion-artista{margin-top:10px;font-size:21px;font-weight:500;color:#e8e8e8}
   .boton-play{
-    margin-top:30px;width:92px;height:92px;flex:0 0 auto;aspect-ratio:1/1;border-radius:50%;border:none;
+    margin-top:26px;width:72px;height:72px;flex:0 0 auto;aspect-ratio:1/1;border-radius:50%;border:none;
     background:#f5f5f5;color:#0a0a0a;display:grid;place-items:center;
     box-shadow:0 18px 44px rgba(0,0,0,.55);transition:transform .18s ease;
   }
   .boton-play:hover{transform:scale(1.05)}
-  .boton-play svg{width:36px;height:36px;fill:currentColor}
+  .boton-play svg{width:28px;height:28px;fill:currentColor}
   .boton-play .icono-pausa{display:none}
   .boton-play.sonando .icono-play{display:none}
   .boton-play.sonando .icono-pausa{display:block}
@@ -103,6 +103,11 @@
   .onda.sonando path:nth-child(3){animation-duration:1.4s}
   @keyframes onda{from{transform:translateX(0)}to{transform:translateX(-60px)}}
 
+  .frase-dj{
+    margin-top:34px;max-width:270px;font-size:16px;line-height:1.55;font-style:italic;
+    color:#e6e6e6;text-shadow:0 2px 12px rgba(0,0,0,.7);
+  }
+  .frase-dj:empty{display:none}
   .en-construccion{padding:90px 64px;background:#050505;text-align:center}
   .en-construccion h2{font-size:clamp(30px,4vw,54px);font-weight:800;letter-spacing:-.03em}
   .en-construccion p{margin-top:16px;color:#bbb;font-size:19px}
@@ -135,10 +140,14 @@
     .cancion-datos{flex:1;min-width:0}
     .cancion-titulo{margin-top:0;font-size:23px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .cancion-artista{margin-top:5px;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .boton-play{margin-top:0;width:72px;height:72px;flex:0 0 72px}
+    .boton-play{margin-top:0;width:64px;height:64px;flex:0 0 64px}
     .boton-play svg{width:30px;height:30px}
-    .onda{display:none}
-    .en-construccion{padding:64px 24px}
+    .frase-dj{
+    margin-top:34px;max-width:270px;font-size:16px;line-height:1.55;font-style:italic;
+    color:#e6e6e6;text-shadow:0 2px 12px rgba(0,0,0,.7);
+  }
+  .frase-dj:empty{display:none}
+  .en-construccion{padding:64px 24px}
   }
 </style>
 </head>
@@ -180,16 +189,10 @@
       <svg class="icono-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
       <svg class="icono-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
     </button>
-    <div class="onda" id="onda" aria-hidden="true">
-      <svg viewBox="0 0 230 64" preserveAspectRatio="none">
-        <path d="M0 32 Q15 10 30 32 T60 32 T90 32 T120 32 T150 32 T180 32 T210 32 T240 32 T270 32 T300 32"/>
-        <path d="M0 32 Q15 18 30 32 T60 32 T90 32 T120 32 T150 32 T180 32 T210 32 T240 32 T270 32 T300 32"/>
-        <path d="M0 32 Q15 24 30 32 T60 32 T90 32 T120 32 T150 32 T180 32 T210 32 T240 32 T270 32 T300 32"/>
-      </svg>
-    </div>
+    <p class="frase-dj" id="fraseDj"></p>
   </aside>
 
-  <audio id="radio" preload="none" src="https://cast2.my-control-panel.com/proxy/robinson/stream"></audio>
+  <audio id="radio" preload="auto" src="https://cast2.my-control-panel.com/proxy/robinson/stream"></audio>
 </header>
 
 <section class="en-construccion">
@@ -332,8 +335,62 @@
         var esPrimera = !ultimaCancion;
         ultimaCancion = clave;
         pintarCancion(artista || "Radiochar", titulo);
+        pintarFrase(artista, titulo);
         if (!esPrimera) rotarImagen(); // imagen nueva con cada canción
       }).catch(function(){});
+  }
+
+  /* ===== Frase del DJ que acompaña la canción ===== */
+  var FRASES_JSON = {
+    "karol-morales":"frases-lover-city.json",
+    "tito-gonzalez":"frases-the-wonders.json",
+    "salma-cifuentes":"frases-pateando-piedras.json",
+    "jhon-martin":"frases-rockstars.json",
+    "miranda-fuentes":"frases-hits-dont-lie.json"
+  };
+  var cacheFrases = {};
+  function normalizar(t){
+    return (t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+  }
+  function cargarFrases(dj){
+    if (cacheFrases[dj.id]) return Promise.resolve(cacheFrases[dj.id]);
+    return fetch("https://radiochar.com/" + FRASES_JSON[dj.id])
+      .then(function(r){ return r.text(); })
+      .then(function(txt){
+        var datos = [];
+        try {
+          var p = JSON.parse(txt);
+          datos = p.frases_por_cancion || (p.programa && p.programa.frases_por_cancion) || p;
+        } catch(e) {
+          var bloques = txt.match(/\{[\s\S]*?\}/g) || [];
+          bloques.forEach(function(b){
+            var a=b.match(/"artista"\s*:\s*"((?:\\.|[^"\\])*)"/i);
+            var t=b.match(/"(?:cancion|titulo)"\s*:\s*"((?:\\.|[^"\\])*)"/i);
+            var f=b.match(/"frase"\s*:\s*"((?:\\.|[^"\\])*)"/i);
+            if (a&&t&&f) datos.push({artista:a[1],cancion:t[1],frase:f[1]});
+          });
+        }
+        if (!Array.isArray(datos)) datos = [];
+        cacheFrases[dj.id] = datos;
+        return datos;
+      }).catch(function(){ return []; });
+  }
+  function pintarFrase(artista, titulo){
+    var el = document.getElementById("fraseDj");
+    if (!djEnPantalla) return;
+    cargarFrases(djEnPantalla).then(function(datos){
+      var na = normalizar(artista), nt = normalizar(limpiar(titulo));
+      var hit = datos.find(function(d){
+        return normalizar(d.artista) === na && normalizar(d.cancion || d.titulo) === nt;
+      }) || datos.find(function(d){
+        var da = normalizar(d.artista), dt = normalizar(d.cancion || d.titulo);
+        return dt && (nt.indexOf(dt) !== -1 || dt.indexOf(nt) !== -1) &&
+               da && (na.indexOf(da) !== -1 || da.indexOf(na) !== -1);
+      });
+      el.textContent = hit && hit.frase
+        ? "\u201C" + hit.frase.replace(/^["\u201C]+|["\u201D]+$/g,"").trim() + "\u201D"
+        : "";
+    });
   }
   consultarAlAire();
   setInterval(consultarAlAire, 20000);
@@ -341,17 +398,18 @@
   /* ===== Reproductor ===== */
   var audio = document.getElementById("radio");
   var boton = document.getElementById("botonPlay");
-  var onda = document.getElementById("onda");
   boton.addEventListener("click", function(){
     if (audio.paused){
-      audio.src = "https://cast2.my-control-panel.com/proxy/robinson/stream?t=" + Date.now();
-      audio.play().catch(function(){});
+      audio.play().catch(function(){
+        audio.src = "https://cast2.my-control-panel.com/proxy/robinson/stream?t=" + Date.now();
+        audio.play().catch(function(){});
+      });
     } else {
       audio.pause();
     }
   });
-  audio.addEventListener("playing", function(){ boton.classList.add("sonando"); onda.classList.add("sonando"); });
-  audio.addEventListener("pause",   function(){ boton.classList.remove("sonando"); onda.classList.remove("sonando"); });
+  audio.addEventListener("playing", function(){ boton.classList.add("sonando"); });
+  audio.addEventListener("pause",   function(){ boton.classList.remove("sonando"); });
 
 })();
 </script>

@@ -64,6 +64,23 @@
   .boton-mute.silenciado .icono-sonido{display:none}
   .boton-mute.silenciado .icono-silencio{display:block}
 
+
+  /* ============ LAS ÚLTIMAS QUE SONARON ============ */
+  .ultimas{background:#050505;padding:96px 64px 104px}
+  .ultimas-cabecera{max-width:1280px;margin:0 auto}
+  .ultimas-etiqueta{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#bdbdbd}
+  .ultimas-etiqueta .punto-rojo{width:10px;height:10px}
+  .ultimas h2{margin-top:16px;font-size:clamp(36px,4.4vw,64px);font-weight:300;letter-spacing:-.03em;line-height:1.05}
+  .ultimas h2 em{font-style:italic}
+  .ultimas-grid{max-width:1280px;margin:52px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:34px 28px}
+  .ultima-card{min-width:0}
+  .ultima-portada{position:relative}
+  .ultima-portada img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;border:2px solid rgba(165,165,165,.45);background:#1a1a1a}
+  .ultima-hora{position:absolute;left:10px;bottom:10px;padding:4px 11px;border-radius:999px;background:rgba(0,0,0,.8);font-size:13px;font-weight:600}
+  .ultima-titulo{margin-top:16px;font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ultima-artista{margin-top:4px;font-size:17px;font-weight:400;color:#c9c9c9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ultima-hace{margin-top:8px;font-size:14px;color:#8f8f8f}
+  .ultimas-vacio{max-width:1280px;margin:52px auto 0;color:#9a9a9a;font-size:18px}
   .en-construccion{padding:90px 64px;background:#050505;text-align:center}
   .en-construccion h2{font-size:clamp(30px,4vw,54px);font-weight:800;letter-spacing:-.03em}
   .en-construccion p{margin-top:16px;color:#bbb;font-size:19px}
@@ -91,6 +108,10 @@
     .boton-play svg{width:17px;height:17px}
     .ecualizador{right:20px;bottom:26px;height:36px;gap:3px}
     .boton-mute{top:18px;right:20px;width:42px;height:42px}
+    .ultimas{padding:64px 22px 72px}
+    .ultimas-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:26px 18px;margin-top:38px}
+    .ultima-titulo{font-size:17px}
+    .ultima-artista{font-size:15px}
     .en-construccion{padding:64px 24px}
   }
 </style>
@@ -140,6 +161,15 @@
 
   <audio id="radio" preload="auto" crossorigin="anonymous" src="https://cast2.my-control-panel.com/proxy/robinson/stream"></audio>
 </header>
+
+<section class="ultimas" id="ultimas">
+  <div class="ultimas-cabecera">
+    <span class="ultimas-etiqueta"><span class="punto-rojo"></span>Historial en vivo</span>
+    <h2>Las últimas que <em>sonaron</em></h2>
+  </div>
+  <div class="ultimas-grid" id="ultimasGrid"></div>
+  <p class="ultimas-vacio" id="ultimasVacio">Cargando las últimas canciones…</p>
+</section>
 
 <section class="en-construccion">
   <h2>RADIOCHAR 2027 en construcción</h2>
@@ -265,22 +295,92 @@
         }
       }).catch(function(){});
   }
+
+  /* ===== Las últimas que sonaron (historial real de Centova) ===== */
+  function escapar(t){
+    return (t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function horaTexto(epoch){
+    try {
+      return new Intl.DateTimeFormat("es-CO",{timeZone:"America/Bogota",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(epoch*1000));
+    } catch(e){ return ""; }
+  }
+  function haceTexto(epoch){
+    var min = Math.max(1, Math.round((Date.now()/1000 - epoch)/60));
+    if (min < 60) return "Hace " + min + " min";
+    var h = Math.floor(min/60);
+    return "Hace " + h + (h === 1 ? " hora" : " horas");
+  }
+  var firmaHistorial = "";
+  function pintarHistorial(items){
+    var grid = document.getElementById("ultimasGrid");
+    var vacio = document.getElementById("ultimasVacio");
+    if (!grid || !items) return;
+    var vistas = {}, tarjetas = [];
+    for (var i=0;i<items.length && tarjetas.length<10;i++){
+      var item = items[i];
+      var artista = (item.artist || "").trim(), titulo = (item.title || "").trim();
+      if (!artista && titulo.indexOf(" - ") !== -1){
+        var p = titulo.split(" - "); artista = p[0].trim(); titulo = p.slice(1).join(" - ").trim();
+      }
+      if (!titulo || esRelleno(artista, titulo)) continue;
+      var clave = (artista + "|" + titulo).toLowerCase();
+      if (clave === ultimaCancion.toLowerCase()) continue; // la que suena ahora no va en el historial
+      if (vistas[clave]) continue;
+      vistas[clave] = true;
+      var portada = (item.enclosure && item.enclosure.url) || item.image || "";
+      if (portada.indexOf("nocover") !== -1) portada = "";
+      tarjetas.push({artista:artista, titulo:titulo, fecha:item.date || 0, portada:portada});
+    }
+    var firma = tarjetas.map(function(t){ return t.artista + "|" + t.titulo; }).join(";");
+    if (firma === firmaHistorial && grid.children.length) return;
+    firmaHistorial = firma;
+    vacio.style.display = tarjetas.length ? "none" : "block";
+    if (!tarjetas.length){ vacio.textContent = "Todavía no hay canciones en el historial."; grid.innerHTML = ""; return; }
+    grid.innerHTML = tarjetas.map(function(t){
+      return '<article class="ultima-card">' +
+        '<div class="ultima-portada">' +
+          '<img alt="Portada de ' + escapar(t.titulo) + '" src="' + escapar(t.portada) + '" data-artista="' + escapar(t.artista) + '" data-titulo="' + escapar(t.titulo) + '">' +
+          (t.fecha ? '<span class="ultima-hora">' + horaTexto(t.fecha) + '</span>' : '') +
+        '</div>' +
+        '<div class="ultima-titulo" title="' + escapar(t.titulo) + '">' + escapar(t.titulo) + '</div>' +
+        '<div class="ultima-artista" title="' + escapar(t.artista) + '">' + escapar(t.artista) + '</div>' +
+        (t.fecha ? '<div class="ultima-hace">' + haceTexto(t.fecha) + '</div>' : '') +
+      '</article>';
+    }).join("");
+    // Portada de iTunes cuando Centova no trae una usable
+    grid.querySelectorAll("img").forEach(function(img, idx){
+      var buscar = function(){
+        var q = encodeURIComponent(img.dataset.artista + " " + limpiar(img.dataset.titulo));
+        fetch("https://itunes.apple.com/search?term=" + q + "&media=music&limit=1")
+          .then(function(r){ return r.json(); })
+          .then(function(d){
+            if (d && d.results && d.results[0])
+              img.src = d.results[0].artworkUrl100.replace("100x100bb","600x600bb");
+          }).catch(function(){});
+      };
+      if (!img.getAttribute("src")) setTimeout(buscar, idx*180);
+      else img.addEventListener("error", buscar, {once:true});
+    });
+  }
   function consultarAlAire(){
     fetch("https://cast2.my-control-panel.com/recentfeed/robinson/json/?_=" + Date.now())
       .then(function(r){ return r.json(); })
       .then(function(d){
-        var item = (d && d.items && d.items[0]) || (Array.isArray(d) && d[0]);
+        var items = (d && d.items) || (Array.isArray(d) ? d : []);
+        var item = items[0];
         if (!item) return;
         var artista = (item.artist || "").trim(), titulo = (item.title || "").trim();
         if (!artista && titulo.indexOf(" - ") !== -1){
           var p = titulo.split(" - "); artista = p[0].trim(); titulo = p.slice(1).join(" - ").trim();
         }
-        if (!titulo || esRelleno(artista, titulo)) return; // pisacanciones/jingles no reemplazan la canción
+        if (!titulo || esRelleno(artista, titulo)){ pintarHistorial(items); return; } // pisacanciones/jingles no reemplazan la canción
         var clave = artista + "|" + titulo;
-        if (clave === ultimaCancion) return;
+        if (clave === ultimaCancion){ pintarHistorial(items); return; }
         var esPrimera = !ultimaCancion;
         ultimaCancion = clave;
         pintarCancion(artista || "Radiochar", titulo);
+        pintarHistorial(items);
         if (!esPrimera) rotarImagen(); // imagen nueva con cada canción
       }).catch(function(){});
   }

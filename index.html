@@ -93,15 +93,6 @@
   .boton-play .icono-pausa{display:none}
   .boton-play.sonando .icono-play{display:none}
   .boton-play.sonando .icono-pausa{display:block}
-  .onda{margin-top:auto;width:230px;height:64px}
-  .onda svg{width:100%;height:100%;overflow:visible}
-  .onda path{fill:none;stroke:var(--blanco);stroke-width:3;stroke-linecap:round;opacity:.35}
-  .onda path:nth-child(2){opacity:.65}
-  .onda path:nth-child(3){opacity:1}
-  .onda.sonando path{animation:onda 2.6s linear infinite}
-  .onda.sonando path:nth-child(2){animation-duration:1.9s;animation-direction:reverse}
-  .onda.sonando path:nth-child(3){animation-duration:1.4s}
-  @keyframes onda{from{transform:translateX(0)}to{transform:translateX(-60px)}}
 
   .frase-dj{
     margin-top:34px;max-width:270px;font-size:16px;line-height:1.55;font-style:italic;

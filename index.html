@@ -322,11 +322,17 @@
     document.getElementById("cancionArtista").textContent = artista;
     document.title = artista + " - " + titulo + " | RADIOCHAR";
     var q = encodeURIComponent(artista + " " + limpiar(titulo));
-    fetch("https://itunes.apple.com/search?term=" + q + "&media=music&limit=1")
+    fetch("https://itunes.apple.com/search?term=" + q + "&media=music&limit=8")
       .then(function(r){ return r.json(); })
       .then(function(d){
         if (d && d.results && d.results[0]){
-          var t = d.results[0];
+          var na = artista.toLowerCase(), nt = limpiar(titulo).toLowerCase();
+          var t = d.results.find(function(r){
+            return (r.artistName || "").toLowerCase().indexOf(na) !== -1 &&
+                   (r.trackName || "").toLowerCase().indexOf(nt) !== -1;
+          }) || d.results.find(function(r){
+            return (r.artistName || "").toLowerCase().indexOf(na) !== -1;
+          }) || d.results[0];
           document.getElementById("caratula").src = t.artworkUrl100.replace("100x100bb","600x600bb");
           document.getElementById("caratulaAno").textContent =
             t.releaseDate ? t.releaseDate.substring(0,4) : "";
@@ -443,11 +449,17 @@
   }
   function portadaItunes(img, artista, titulo, anoEl){
     var q = encodeURIComponent(artista + " " + limpiar(titulo));
-    fetch("https://itunes.apple.com/search?term=" + q + "&media=music&limit=1")
+    fetch("https://itunes.apple.com/search?term=" + q + "&media=music&limit=8")
       .then(function(r){ return r.json(); })
       .then(function(d){
         if (d && d.results && d.results[0]){
-          var t = d.results[0];
+          var na = artista.toLowerCase(), nt = limpiar(titulo).toLowerCase();
+          var t = d.results.find(function(r){
+            return (r.artistName || "").toLowerCase().indexOf(na) !== -1 &&
+                   (r.trackName || "").toLowerCase().indexOf(nt) !== -1;
+          }) || d.results.find(function(r){
+            return (r.artistName || "").toLowerCase().indexOf(na) !== -1;
+          }) || d.results[0];
           img.src = t.artworkUrl100.replace("100x100bb","600x600bb");
           if (anoEl && t.releaseDate) anoEl.textContent = t.releaseDate.substring(0,4);
         }
@@ -476,7 +488,7 @@
       '<article class="top10-numero1">' +
         '<div class="ultima-portada"><img id="top10Portada1" alt="Portada de ' + escapar(uno.title) + '"><span class="top10-rank">1</span></div>' +
         '<div class="ultima-titulo">' + escapar(uno.title) + '</div>' +
-        '<div class="ultima-artista">' + escapar(uno.artist) + '</div>' +
+        '<div class="ultima-artista">' + escapar(uno.artist) + ' <span class="top10-ano" id="top10Ano1"></span></div>' +
       '</article><div class="top10-lista">';
     for (var k = 1; k < top.length; k++){
       html += '<div class="top10-fila">' +
@@ -489,7 +501,7 @@
     html += '</div>';
     var layout = document.getElementById("top10Layout");
     layout.innerHTML = html;
-    portadaItunes(document.getElementById("top10Portada1"), uno.artist, uno.title, null);
+    portadaItunes(document.getElementById("top10Portada1"), uno.artist, uno.title, document.getElementById("top10Ano1"));
     layout.querySelectorAll(".top10-fila").forEach(function(fila, idx){
       var img = fila.querySelector("img");
       setTimeout(function(){ portadaItunes(img, img.dataset.artista, img.dataset.titulo, fila.querySelector(".top10-ano")); }, idx * 180);

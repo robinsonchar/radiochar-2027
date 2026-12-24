@@ -898,6 +898,27 @@
       buscador.value = "";
       buscador.focus();
     });
+
+    function vigilarPedido(){
+      var artista = document.querySelector('input[name="request[artist]"]').value.toLowerCase();
+      var titulo = document.querySelector('input[name="request[title]"]').value.toLowerCase();
+      var mensaje = document.getElementById("pide-mensaje");
+      var intentos = 0;
+      var reloj = setInterval(function(){
+        intentos++;
+        if (intentos > 90){ clearInterval(reloj); return; }
+        fetch("https://cast2.my-control-panel.com/recentfeed/robinson/json/?_=" + Date.now())
+          .then(function(r){ return r.json(); })
+          .then(function(d){
+            var actual = d.items && d.items[0] && d.items[0].title ? d.items[0].title.toLowerCase() : "";
+            if (actual.indexOf(titulo) !== -1 && actual.indexOf(artista.split(" ")[0]) !== -1){
+              clearInterval(reloj);
+              var dj = djActual();
+              mensaje.textContent = "¡Ya suena tu pedido! Está al aire ahora en " + dj.programa + " con " + dj.nombre + ".";
+            }
+          }).catch(function(){});
+      }, 20000);
+    }
     document.getElementById("pide-enviar").addEventListener("click", function(){
       var mensaje = document.getElementById("pide-mensaje");
       var email = document.getElementById("pide-email").value.trim();
@@ -914,7 +935,10 @@
       window[callback] = function(datos){
         listo = true;
         boton.disabled = false;
-        if (datos && datos.data && datos.data[0]) mensaje.textContent = datos.data[0];
+        if (datos && datos.data && datos.data[0]){
+          mensaje.textContent = datos.data[0] + " Centova no informa la hora exacta: el pedido entra a la cola y suena en los próximos minutos, dentro de la franja actual. Quédate en esta página y te avisamos aquí en cuanto suene.";
+          vigilarPedido();
+        }
         else if (datos && datos.type === "error") mensaje.textContent = "Centova no aceptó el pedido en este momento. Inténtalo de nuevo en unos minutos.";
         else mensaje.textContent = "Pedido enviado.";
         delete window[callback];

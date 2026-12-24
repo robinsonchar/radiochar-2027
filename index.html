@@ -25,14 +25,15 @@
     linear-gradient(to right,rgba(0,0,0,.82) 0%,rgba(0,0,0,.45) 34%,rgba(0,0,0,0) 60%),
     linear-gradient(to top,rgba(0,0,0,.78) 0%,rgba(0,0,0,0) 36%),
     linear-gradient(to bottom,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 18%)}
-  .cabecera-logo{position:absolute;top:36px;left:64px;width:260px;z-index:5;filter:brightness(0) invert(1);opacity:.96}
+  .cabecera-logo{position:absolute;top:36px;left:64px;width:230px;z-index:5;filter:brightness(0) invert(1);opacity:.96}
 
   .dj-info{position:absolute;left:64px;top:23%;z-index:4;max-width:720px}
-  .pastilla{display:inline-flex;align-items:center;gap:11px;padding:10px 24px;border-radius:999px;font-size:20px;font-weight:600;line-height:1}
+  .pastilla{display:inline-flex;align-items:center;gap:11px;padding:9px 21px;border-radius:999px;font-size:18px;font-weight:600;line-height:1}
   .pastilla-borde{border:2px solid var(--blanco);color:var(--blanco);background:rgba(0,0,0,.25)}
-  .punto-rojo{width:16px;height:16px;border-radius:50%;background:var(--rojo);flex:0 0 auto}
-  .dj-nombre{margin-top:20px;font-size:clamp(56px,6.8vw,132px);font-weight:300;line-height:.98;letter-spacing:-.03em;text-shadow:0 3px 24px rgba(0,0,0,.55)}
-  .dj-presenta,.dj-horario{font-size:clamp(24px,2.6vw,50px);font-weight:400;line-height:1.25;letter-spacing:-.015em;white-space:nowrap;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+  .punto-rojo{width:14px;height:14px;border-radius:50%;background:var(--rojo);flex:0 0 auto;animation:parpadeo 1.6s ease-in-out infinite}
+  @keyframes parpadeo{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(237,28,36,.55)}50%{opacity:.35;box-shadow:0 0 0 7px rgba(237,28,36,0)}}
+  .dj-nombre{margin-top:20px;font-size:clamp(44px,5.2vw,100px);font-weight:300;line-height:.98;letter-spacing:-.03em;text-shadow:0 3px 24px rgba(0,0,0,.55)}
+  .dj-presenta,.dj-horario{font-size:clamp(20px,2vw,38px);font-weight:400;line-height:1.25;letter-spacing:-.015em;white-space:nowrap;text-shadow:0 2px 14px rgba(0,0,0,.65)}
   .dj-presenta{margin-top:20px}
   .dj-horario{margin-top:4px}
   .dj-subtitulo{display:none}
@@ -40,12 +41,12 @@
   /* Reproductor abajo a la izquierda */
   .al-aire{position:absolute;left:64px;bottom:48px;z-index:4;display:flex;align-items:center;gap:24px}
   .caratula-envoltura{position:relative;width:150px;flex:0 0 150px}
-  .caratula{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;background:#222;box-shadow:0 18px 44px rgba(0,0,0,.6)}
+  .caratula{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;border:2px solid rgba(165,165,165,.65);background:#222;box-shadow:0 18px 44px rgba(0,0,0,.6)}
   .caratula-ano{position:absolute;left:10px;bottom:10px;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.78);font-size:12px;font-weight:700}
   .caratula-ano:empty{display:none}
   .cancion-datos{min-width:0}
-  .cancion-titulo{font-size:34px;font-weight:700;line-height:1.15;letter-spacing:-.02em;text-shadow:0 3px 18px rgba(0,0,0,.7)}
-  .cancion-artista{margin-top:6px;font-size:26px;font-weight:400;color:#f0f0f0;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+  .cancion-titulo{font-size:28px;font-weight:700;line-height:1.15;letter-spacing:-.02em;text-shadow:0 3px 18px rgba(0,0,0,.7)}
+  .cancion-artista{margin-top:5px;font-size:21px;font-weight:400;color:#f0f0f0;text-shadow:0 2px 14px rgba(0,0,0,.7)}
   .boton-play{margin-top:16px;width:46px;height:46px;flex:0 0 auto;aspect-ratio:1/1;border-radius:50%;border:none;background:#f5f5f5;color:#0a0a0a;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.55);transition:transform .18s ease}
   .boton-play:hover{transform:scale(1.06)}
   .boton-play svg{width:20px;height:20px;fill:currentColor}
@@ -83,15 +84,15 @@
     .dj-info{left:22px;right:22px;top:auto;bottom:212px;max-width:none}
     .pastilla{font-size:15px;padding:8px 17px;gap:8px}
     .punto-rojo{width:12px;height:12px}
-    .dj-nombre{font-size:clamp(44px,13vw,64px);margin-top:14px}
-    .dj-presenta,.dj-horario{font-size:20px}
+    .dj-nombre{font-size:clamp(36px,11vw,54px);margin-top:14px}
+    .dj-presenta,.dj-horario{font-size:17px}
     .dj-presenta{margin-top:14px}
     .al-aire{left:22px;right:22px;bottom:30px;gap:16px}
     .caratula-envoltura{width:88px;flex:0 0 88px}
     .caratula{border-radius:6px}
     .caratula-ano{font-size:10px;padding:2px 7px;left:6px;bottom:6px}
-    .cancion-titulo{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .cancion-artista{font-size:16px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .cancion-titulo{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .cancion-artista{font-size:15px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .boton-play{margin-top:10px;width:40px;height:40px}
     .boton-play svg{width:17px;height:17px}
     .ecualizador{right:20px;bottom:26px;height:30px;gap:4px}
@@ -194,7 +195,7 @@
     var el = document.getElementById("djPresenta");
     var maxAncho = window.innerWidth - 128;
     if (esMovil()) maxAncho = window.innerWidth - 44;
-    var tamano = esMovil() ? 20 : Math.min(50, Math.round(window.innerWidth * 0.026));
+    var tamano = esMovil() ? 17 : Math.min(38, Math.round(window.innerWidth * 0.02));
     el.style.fontSize = tamano + "px";
     while (el.scrollWidth > maxAncho && tamano > 16){
       tamano -= 2;

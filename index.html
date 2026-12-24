@@ -126,6 +126,19 @@
   .collage-panel:hover .collage-programa,.collage-panel.activo .collage-programa,
   .collage-panel:hover .collage-horario,.collage-panel.activo .collage-horario{opacity:1;transform:none}
   .collage-panel.activo{box-shadow:inset 0 -4px 0 var(--rojo)}
+
+  /* ============ BLOG: última historia ============ */
+  .blog{background:#050505;padding:96px 64px;border-top:1px solid rgba(255,255,255,.07)}
+  .blog-interior{max-width:1280px;margin:0 auto}
+  .blog h2{margin-top:16px;font-size:clamp(36px,4.4vw,64px);font-weight:300;letter-spacing:-.03em;line-height:1.05}
+  .blog h2 em{font-style:italic}
+  .blog-tarjeta{margin-top:52px;display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center;text-decoration:none;color:#fff}
+  .blog-foto{aspect-ratio:16/9;background:#111 center/cover no-repeat;border:1px solid rgba(255,255,255,.35)}
+  .blog-fecha{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#aaa}
+  .blog-titulo{margin-top:16px;font-size:clamp(28px,3vw,44px);font-weight:300;letter-spacing:-.02em;line-height:1.15}
+  .blog-resumen{margin-top:18px;font-size:18px;line-height:1.55;color:#c9c9c9;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .blog-leer{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:12px 26px;border:2px solid #fff;border-radius:999px;font-size:16px;font-weight:600;transition:background .3s,color .3s}
+  .blog-tarjeta:hover .blog-leer{background:#fff;color:#000}
   .en-construccion{padding:90px 64px;background:#050505;text-align:center}
   .en-construccion h2{font-size:clamp(30px,4vw,54px);font-weight:800;letter-spacing:-.03em}
   .en-construccion p{margin-top:16px;color:#bbb;font-size:19px}
@@ -174,6 +187,8 @@
     .collage-info{left:20px;bottom:18px}
     .collage-nombre{font-size:24px}
     .collage-programa,.collage-horario{opacity:1;transform:none}
+    .blog{padding:64px 22px}
+    .blog-tarjeta{grid-template-columns:1fr;gap:28px;margin-top:38px}
     .en-construccion{padding:64px 24px}
   }
 </style>
@@ -249,6 +264,22 @@
     <p class="top10-fecha" id="top10Fecha">Cargando el conteo…</p>
   </div>
   <div class="top10-layout" id="top10Layout"></div>
+</section>
+
+<section class="blog" id="blog">
+  <div class="blog-interior">
+    <span class="ultimas-etiqueta"><span class="punto-rojo"></span>Blog de Radiochar</span>
+    <h2>La última <em>historia</em></h2>
+    <a class="blog-tarjeta" id="blog-tarjeta" href="https://blog.radiochar.com/" target="_blank" rel="noopener">
+      <div class="blog-foto" id="blog-foto"></div>
+      <div>
+        <div class="blog-fecha" id="blog-fecha"></div>
+        <div class="blog-titulo" id="blog-titulo">Cargando la última historia…</div>
+        <p class="blog-resumen" id="blog-resumen"></p>
+        <span class="blog-leer">Leer la historia →</span>
+      </div>
+    </a>
+  </div>
 </section>
 
 <section class="en-construccion">
@@ -644,6 +675,28 @@
   audio.addEventListener("pause",   function(){ boton.classList.remove("sonando"); document.body.classList.remove("sonando"); });
 
 })();
+
+  /* ===== Blog: último post desde Blogger ===== */
+  window.pintarBlog = function(datos){
+    try{
+      var e = datos.feed.entry[0];
+      var enlace = "";
+      (e.link || []).forEach(function(l){ if (l.rel === "alternate") enlace = l.href; });
+      var foto = e["media$thumbnail"] ? e["media$thumbnail"].url.replace("/s72-c/", "/w1280/") : "";
+      var resumen = ((e.summary && e.summary.$t) || "").replace(/<[^>]*>/g, "").trim();
+      var fecha = new Date(e.published.$t);
+      document.getElementById("blog-tarjeta").href = enlace || "https://blog.radiochar.com/";
+      if (foto) document.getElementById("blog-foto").style.backgroundImage = "url(" + foto + ")";
+      document.getElementById("blog-fecha").textContent = fecha.toLocaleDateString("es-CO", {day:"numeric", month:"long", year:"numeric", timeZone:"America/Bogota"});
+      document.getElementById("blog-titulo").textContent = e.title.$t;
+      document.getElementById("blog-resumen").textContent = resumen;
+    }catch(err){}
+  };
+  (function(){
+    var sc = document.createElement("script");
+    sc.src = "https://blog.radiochar.com/feeds/posts/default?alt=json-in-script&max-results=1&callback=pintarBlog";
+    document.body.appendChild(sc);
+  })();
 </script>
 </body>
 </html>

@@ -81,6 +81,27 @@
   .ultima-artista{margin-top:4px;font-size:17px;font-weight:400;color:#c9c9c9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ultima-hace{margin-top:8px;font-size:14px;color:#8f8f8f}
   .ultimas-vacio{max-width:1280px;margin:52px auto 0;color:#9a9a9a;font-size:18px}
+
+  /* ============ TOP 10 ============ */
+  .top10{background:#0a0a0a;padding:96px 64px 104px;border-top:1px solid rgba(255,255,255,.07)}
+  .top10-cabecera{max-width:1280px;margin:0 auto}
+  .top10 h2{margin-top:16px;font-size:clamp(36px,4.4vw,64px);font-weight:300;letter-spacing:-.03em;line-height:1.05}
+  .top10 h2 em{font-style:italic}
+  .top10-fecha{margin-top:12px;font-size:18px;color:#bdbdbd}
+  .top10-layout{max-width:1280px;margin:52px auto 0;display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:56px;align-items:start}
+  .top10-numero1 .ultima-portada img{border-radius:12px}
+  .top10-rank{position:absolute;top:14px;left:14px;width:52px;height:52px;border-radius:50%;background:var(--rojo);color:#fff;font-size:26px;font-weight:800;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.55)}
+  .top10-numero1 .ultima-titulo{font-size:28px;white-space:normal}
+  .top10-numero1 .ultima-artista{font-size:20px}
+  .top10-lista{display:flex;flex-direction:column}
+  .top10-fila{display:flex;align-items:center;gap:20px;padding:13px 10px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .top10-fila:first-child{padding-top:2px}
+  .top10-puesto{flex:0 0 40px;font-size:26px;font-weight:300;color:#d8d8d8;text-align:center}
+  .top10-fila img{width:58px;height:58px;flex:0 0 58px;object-fit:cover;border-radius:8px;border:1px solid rgba(165,165,165,.45);background:#1a1a1a}
+  .top10-datos{min-width:0;flex:1}
+  .top10-titulo{font-size:19px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top10-artista{margin-top:2px;font-size:16px;color:#c9c9c9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top10-ano{flex:0 0 auto;font-size:15px;color:#8f8f8f;font-weight:600}
   .en-construccion{padding:90px 64px;background:#050505;text-align:center}
   .en-construccion h2{font-size:clamp(30px,4vw,54px);font-weight:800;letter-spacing:-.03em}
   .en-construccion p{margin-top:16px;color:#bbb;font-size:19px}
@@ -112,6 +133,14 @@
     .ultimas-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:26px 18px;margin-top:38px}
     .ultima-titulo{font-size:17px}
     .ultima-artista{font-size:15px}
+    .top10{padding:64px 22px 72px}
+    .top10-layout{grid-template-columns:1fr;gap:40px;margin-top:38px}
+    .top10-numero1{max-width:340px}
+    .top10-fila{gap:14px;padding:11px 2px}
+    .top10-puesto{flex-basis:30px;font-size:21px}
+    .top10-fila img{width:48px;height:48px;flex-basis:48px}
+    .top10-titulo{font-size:17px}
+    .top10-artista{font-size:14px}
     .en-construccion{padding:64px 24px}
   }
 </style>
@@ -169,6 +198,15 @@
   </div>
   <div class="ultimas-grid" id="ultimasGrid"></div>
   <p class="ultimas-vacio" id="ultimasVacio">Cargando las últimas canciones…</p>
+</section>
+
+<section class="top10" id="top10">
+  <div class="top10-cabecera">
+    <span class="ultimas-etiqueta"><span class="punto-rojo"></span>Conteo diario</span>
+    <h2>Top 10 de <em>ayer</em></h2>
+    <p class="top10-fecha" id="top10Fecha">Cargando el conteo…</p>
+  </div>
+  <div class="top10-layout" id="top10Layout"></div>
 </section>
 
 <section class="en-construccion">
@@ -386,6 +424,84 @@
 
   consultarAlAire();
   setInterval(consultarAlAire, 20000);
+
+  /* ===== Top 10 de ayer (mismo conteo diario de radiochar.com) ===== */
+  function rngSemilla(semilla){
+    var s = semilla % 2147483647;
+    if (s <= 0) s += 2147483646;
+    return function(){ s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+  }
+  function datosBogota(){
+    var partes = new Intl.DateTimeFormat("en-CA",{timeZone:"America/Bogota",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+    var get = function(t){ return parseInt(partes.find(function(p){ return p.type === t; }).value, 10); };
+    var hoy = Date.UTC(get("year"), get("month") - 1, get("day"));
+    var dias = Math.floor((hoy - Date.UTC(2023,0,1)) / 86400000);
+    var ayer = new Date(hoy - 86400000);
+    var dd = String(ayer.getUTCDate()).padStart(2,"0");
+    var mm = String(ayer.getUTCMonth() + 1).padStart(2,"0");
+    return { semilla: dias, fecha: dd + "/" + mm + "/" + ayer.getUTCFullYear() };
+  }
+  function portadaItunes(img, artista, titulo, anoEl){
+    var q = encodeURIComponent(artista + " " + limpiar(titulo));
+    fetch("https://itunes.apple.com/search?term=" + q + "&media=music&limit=1")
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if (d && d.results && d.results[0]){
+          var t = d.results[0];
+          img.src = t.artworkUrl100.replace("100x100bb","600x600bb");
+          if (anoEl && t.releaseDate) anoEl.textContent = t.releaseDate.substring(0,4);
+        }
+      }).catch(function(){});
+  }
+  function pintarTop10(canciones){
+    var bog = datosBogota();
+    document.getElementById("top10Fecha").textContent = "Los 10 éxitos del " + bog.fecha + " en Radiochar";
+    var rng = rngSemilla(2024 + canciones.length);
+    var baraja = canciones.slice();
+    for (var i = baraja.length - 1; i > 0; i--){
+      var j = Math.floor(rng() * (i + 1));
+      var tmp = baraja[i]; baraja[i] = baraja[j]; baraja[j] = tmp;
+    }
+    var puntero = (bog.semilla * 10) % baraja.length;
+    var top = [], artistas = {}, intentos = 0;
+    while (top.length < 10 && intentos < baraja.length){
+      var c = baraja[(puntero + intentos) % baraja.length];
+      var clave = (c.artist || "").trim().toLowerCase();
+      if (c.title && c.artist && !artistas[clave]){ top.push(c); artistas[clave] = true; }
+      intentos++;
+    }
+    if (!top.length) return;
+    var uno = top[0];
+    var html =
+      '<article class="top10-numero1">' +
+        '<div class="ultima-portada"><img id="top10Portada1" alt="Portada de ' + escapar(uno.title) + '"><span class="top10-rank">1</span></div>' +
+        '<div class="ultima-titulo">' + escapar(uno.title) + '</div>' +
+        '<div class="ultima-artista">' + escapar(uno.artist) + '</div>' +
+      '</article><div class="top10-lista">';
+    for (var k = 1; k < top.length; k++){
+      html += '<div class="top10-fila">' +
+        '<span class="top10-puesto">' + (k + 1) + '</span>' +
+        '<img alt="Portada de ' + escapar(top[k].title) + '" data-artista="' + escapar(top[k].artist) + '" data-titulo="' + escapar(top[k].title) + '">' +
+        '<div class="top10-datos"><div class="top10-titulo">' + escapar(top[k].title) + '</div>' +
+        '<div class="top10-artista">' + escapar(top[k].artist) + '</div></div>' +
+        '<span class="top10-ano"></span></div>';
+    }
+    html += '</div>';
+    var layout = document.getElementById("top10Layout");
+    layout.innerHTML = html;
+    portadaItunes(document.getElementById("top10Portada1"), uno.artist, uno.title, null);
+    layout.querySelectorAll(".top10-fila").forEach(function(fila, idx){
+      var img = fila.querySelector("img");
+      setTimeout(function(){ portadaItunes(img, img.dataset.artista, img.dataset.titulo, fila.querySelector(".top10-ano")); }, idx * 180);
+    });
+  }
+  fetch("https://robinsonchar.github.io/radiochar-bd/LISTADO%20COMPLETO%20DE%20CANCIONES%20DE%20RADIOCHAR.json")
+    .then(function(r){ return r.json(); })
+    .then(function(d){ if (Array.isArray(d) && d.length) pintarTop10(d); })
+    .catch(function(){
+      document.getElementById("top10Fecha").textContent = "El conteo no cargó. Recarga la página para intentarlo de nuevo.";
+    });
+
 
   /* ===== Reproductor ===== */
   var audio = document.getElementById("radio");

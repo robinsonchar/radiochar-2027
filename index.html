@@ -63,11 +63,11 @@
   .al-aire{
     position:absolute;top:0;right:0;bottom:0;width:var(--panel-ancho);z-index:4;
     display:flex;flex-direction:column;align-items:center;
-    padding:64px 36px 36px;text-align:center;
+    padding:7vh 36px 4vh;text-align:center;
     background:linear-gradient(to right,rgba(0,0,0,0) 0%,rgba(0,0,0,.55) 26%,rgba(0,0,0,.82) 60%);
   }
   
-  .caratula-envoltura{position:relative;margin-top:24px;width:min(200px,100%)}
+  .caratula-envoltura{position:relative;margin-top:2.5vh;width:min(200px,23vh,100%)}
   .caratula{
     width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:26px;
     border:2px solid rgba(255,255,255,.35);background:#222;
@@ -84,7 +84,7 @@
   }
   .cancion-artista{margin-top:10px;font-size:21px;font-weight:500;color:#e8e8e8}
   .boton-play{
-    margin-top:26px;width:72px;height:72px;flex:0 0 auto;aspect-ratio:1/1;border-radius:50%;border:none;
+    margin-top:2.2vh;width:min(72px,9vh);height:min(72px,9vh);flex:0 0 auto;aspect-ratio:1/1;border-radius:50%;border:none;
     background:#f5f5f5;color:#0a0a0a;display:grid;place-items:center;
     box-shadow:0 18px 44px rgba(0,0,0,.55);transition:transform .18s ease;
   }
@@ -95,7 +95,7 @@
   .boton-play.sonando .icono-pausa{display:block}
 
   .frase-dj{
-    margin-top:22px;max-width:270px;font-size:15px;line-height:1.55;font-style:italic;
+    margin-top:2vh;max-width:300px;font-size:clamp(13px,1.9vh,15px);line-height:1.45;font-style:italic;
     color:#e6e6e6;text-shadow:0 2px 12px rgba(0,0,0,.7);
   }
   .frase-dj:empty{display:none}
@@ -134,7 +134,7 @@
     .boton-play{margin-top:0;width:64px;height:64px;flex:0 0 64px}
     .boton-play svg{width:30px;height:30px}
     .frase-dj{
-    margin-top:22px;max-width:270px;font-size:15px;line-height:1.55;font-style:italic;
+    margin-top:2vh;max-width:300px;font-size:clamp(13px,1.9vh,15px);line-height:1.45;font-style:italic;
     color:#e6e6e6;text-shadow:0 2px 12px rgba(0,0,0,.7);
   }
   .frase-dj:empty{display:none}

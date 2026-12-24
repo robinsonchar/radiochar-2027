@@ -181,6 +181,28 @@
   .pide-enviar:hover{background:transparent;color:#fff}
   .pide-mensaje{margin-top:18px;font-size:17px;color:#ddd;min-height:24px}
   #realCentovaForm{display:none}
+
+  /* ============ COMUNIDAD Y FOOTER ============ */
+  .comunidad{background:#0a0a0a;padding:96px 64px;border-top:1px solid rgba(255,255,255,.07)}
+  .comunidad-interior{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 420px;gap:64px;align-items:center}
+  .comunidad h2{margin-top:16px;font-size:clamp(36px,4.4vw,64px);font-weight:300;letter-spacing:-.03em;line-height:1.05}
+  .comunidad h2 em{font-style:italic}
+  .comunidad-texto{margin-top:24px;font-size:19px;line-height:1.6;color:#c9c9c9;max-width:520px}
+  .comunidad-botones{margin-top:36px;display:flex;gap:16px;flex-wrap:wrap}
+  .comunidad-boton{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;border:2px solid #fff;border-radius:999px;color:#fff;text-decoration:none;font-size:17px;font-weight:600;transition:background .3s,color .3s}
+  .comunidad-boton:hover{background:#fff;color:#000}
+  .comunidad-chat{width:100%;height:420px;border:1px solid rgba(255,255,255,.3);background:#111}
+  .footer{background:#000;padding:56px 64px 44px;border-top:1px solid rgba(255,255,255,.1)}
+  .footer-interior{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+  .footer-logo{font-size:34px;font-weight:800;letter-spacing:-.02em}
+  .footer-logo span{color:var(--rojo)}
+  .footer-slogan{margin-top:10px;color:#aaa;font-size:16px;line-height:1.5}
+  .footer-enlaces{display:flex;gap:28px;flex-wrap:wrap}
+  .footer-enlaces a{color:#ddd;text-decoration:none;font-size:16px}
+  .footer-enlaces a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+  .footer-creditos{max-width:1280px;margin:40px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:#888;font-size:15px}
+  .footer-creditos a{color:#bbb;text-decoration:none}
+  .footer-creditos a:hover{color:#fff}
   .en-construccion{padding:90px 64px;background:#050505;text-align:center}
   .en-construccion h2{font-size:clamp(30px,4vw,54px);font-weight:800;letter-spacing:-.03em}
   .en-construccion p{margin-top:16px;color:#bbb;font-size:19px}
@@ -237,6 +259,9 @@
     .sabias-portada{width:100%;height:auto;aspect-ratio:16/9}
     .pide{padding:64px 22px}
     .pide-interior{grid-template-columns:1fr;gap:36px}
+    .comunidad{padding:64px 22px}
+    .comunidad-interior{grid-template-columns:1fr;gap:36px}
+    .footer{padding:48px 22px 36px}
     .en-construccion{padding:64px 24px}
   }
 </style>
@@ -382,10 +407,40 @@
 <script src="https://cast2.my-control-panel.com/system/request.js">
 </script>
 
-<section class="en-construccion">
-  <h2>RADIOCHAR 2027 en construcción</h2>
-  <p>La nueva página se está armando aquí. La radio sigue al aire arriba, como siempre.</p>
+<section class="comunidad" id="comunidad">
+  <div class="comunidad-interior">
+    <div>
+      <span class="ultimas-etiqueta"><span class="punto-rojo"></span>Comunidad</span>
+      <h2>Únete a la <em>comunidad</em></h2>
+      <p class="comunidad-texto">Síguenos en redes y conversa con otros oyentes en el chat en vivo mientras suenan los clásicos de los 80s y 90s.</p>
+      <div class="comunidad-botones">
+        <a class="comunidad-boton" href="https://www.facebook.com/Radiochar/" target="_blank" rel="noopener">Facebook</a>
+        <a class="comunidad-boton" href="https://x.com/radiocharonline" target="_blank" rel="noopener">X</a>
+        <a class="comunidad-boton" href="https://blog.radiochar.com/" target="_blank" rel="noopener">Blog</a>
+      </div>
+    </div>
+    <iframe class="comunidad-chat" src="https://my.cbox.ws/Radiochar" title="Chat en vivo de Radiochar" loading="lazy"></iframe>
+  </div>
 </section>
+<footer class="footer">
+  <div class="footer-interior">
+    <div>
+      <div class="footer-logo">Radio<span>char</span></div>
+      <p class="footer-slogan">La emisora online #1 en Latinoamérica.<br>Transmitiendo 24/7 desde 2011 en HD.</p>
+    </div>
+    <nav class="footer-enlaces">
+      <a href="#programacion">Programación</a>
+      <a href="#ultimas">Últimas que sonaron</a>
+      <a href="#top10">Top 10</a>
+      <a href="#blog">Blog</a>
+      <a href="#pide">Pide tu canción</a>
+    </nav>
+  </div>
+  <div class="footer-creditos">
+    <span>© <span id="footer-ano">2026</span> Radiochar. Todos los derechos reservados.</span>
+    <span>Powered by <a href="https://www.robinsonchar.online/" target="_blank" rel="noopener">robinsonchar</a></span>
+  </div>
+</footer>
 
 <script>
 (function(){
@@ -964,6 +1019,7 @@
       }, 20000);
     });
   })();
+  document.getElementById("footer-ano").textContent = new Date().getFullYear();
 </script>
 </body>
 </html>

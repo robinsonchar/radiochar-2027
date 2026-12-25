@@ -39,7 +39,7 @@
   .dj-subtitulo{display:none}
 
   /* Reproductor abajo a la izquierda */
-  .al-aire{position:absolute;left:64px;bottom:48px;z-index:4;display:flex;align-items:center;gap:24px}
+  .al-aire{position:absolute;left:64px;bottom:108px;z-index:4;display:flex;align-items:center;gap:24px}
   .caratula-envoltura{position:relative;width:150px;flex:0 0 150px}
   .caratula{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;border:2px solid rgba(165,165,165,.65);background:#222;box-shadow:0 18px 44px rgba(0,0,0,.6)}
   .caratula-ano{position:absolute;left:10px;bottom:10px;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.78);font-size:12px;font-weight:700}
@@ -115,6 +115,13 @@
   .menu-desplegable a{color:#fff;text-decoration:none;font-size:18px;font-weight:300;padding:7px 0;white-space:nowrap}
   .menu-desplegable a:hover{text-decoration:underline;text-underline-offset:5px}
   section[id]{scroll-margin-top:64px}
+  /* ============ MARQUESINA DEL DJ ============ */
+  .marquesina{position:absolute;left:0;right:0;bottom:0;z-index:5;height:46px;background:rgba(0,0,0,.82);border-top:1px solid rgba(255,255,255,.14);overflow:hidden;display:flex;align-items:center;opacity:0;transition:opacity .8s ease;pointer-events:none}
+  .marquesina.visible{opacity:1}
+  .marquesina-texto{white-space:nowrap;font-size:19px;font-weight:300;color:#fff;will-change:transform}
+  .marquesina-texto strong{font-weight:600}
+  .marquesina-punto{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--rojo);margin-right:12px;animation:pulso-rojo 1.6s ease-in-out infinite}
+
   /* ============ MINI REPRODUCTOR FIJO ============ */
   .mini-reproductor{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;gap:18px;padding:12px 28px;background:rgba(5,5,5,.88);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.14);transform:translateY(110%);transition:transform .45s cubic-bezier(.22,.8,.24,1)}
   .mini-reproductor.visible{transform:none}
@@ -259,7 +266,7 @@
     .dj-nombre{font-size:clamp(36px,11vw,54px);margin-top:14px}
     .dj-presenta,.dj-horario{font-size:17px}
     .dj-presenta{margin-top:14px}
-    .al-aire{left:22px;right:22px;bottom:30px;gap:16px}
+    .al-aire{left:22px;right:22px;bottom:84px;gap:16px}
     .caratula-envoltura{width:88px;flex:0 0 88px}
     .caratula{border-radius:6px}
     .caratula-ano{font-size:10px;padding:2px 7px;left:6px;bottom:6px}
@@ -364,6 +371,10 @@
   </aside>
 
 
+
+  <div class="marquesina" id="marquesina" aria-live="polite">
+    <div class="marquesina-texto" id="marquesinaTexto"></div>
+  </div>
 
   <audio id="radio" preload="auto" crossorigin="anonymous" src="https://cast2.my-control-panel.com/proxy/robinson/stream"></audio>
 </header>
@@ -509,11 +520,11 @@
   "use strict";
 
   var DJS = [
-    { id:"karol-morales",   nombre:"Karol Morales",   programa:"Lover City",       subtitulo:"Baladas de los 80s y 90s",        inicio:0,  fin:6,  horario:"00:00 - 06:00", contenido:"Baladas Americanas en inglés", relacion:"Entiende las baladas como historias personales y motores de la madrugada." },
-    { id:"tito-gonzalez",   nombre:"Tito González",   programa:"The Wonders",      subtitulo:"Éxitos de los 90s",               inicio:6,  fin:12, horario:"06:00 - 12:00", contenido:"Rock y pop de los 90s en inglés", relacion:"Ve los 90s como la era dorada del color y la libertad; para él, el pop de esta década es el motor que enciende cualquier mañana." },
-    { id:"salma-cifuentes", nombre:"Salma Cifuentes", programa:"Pateando Piedras", subtitulo:"Rock en español de los 80s y 90s",inicio:12, fin:15, horario:"12:00 - 15:00", contenido:"Rock y Pop en español", relacion:"Para ella, el rock y el pop en español es el grito de una generación que no se calla; es identidad pura tallada en distorsión y letras con sentido." },
-    { id:"jhon-martin",     nombre:"Jhon Martin",     programa:"Rockstars",        subtitulo:"Rock de los 80s",                 inicio:15, fin:20, horario:"15:00 - 20:00", contenido:"Rock de los 80s", relacion:"Considera los años 80 como el pico máximo de la potencia musical; para él, el rock de esta era es una religión que se predica con el volumen al máximo." },
-    { id:"miranda-fuentes", nombre:"Miranda Fuentes", programa:"Hits Don't Lie",   subtitulo:"Hits de los 80s y 90s",           inicio:20, fin:24, horario:"20:00 - 00:00", contenido:"Hits 80s/90s en inglés", relacion:"Ve los hits del rock de los 80 y 90 como joyas atemporales; para ella, esta música es la banda sonora perfecta para cerrar el día con estilo y profundidad." }
+    { id:"karol-morales", frases:"https://radiochar.com/frases-lover-city.json",   nombre:"Karol Morales",   programa:"Lover City",       subtitulo:"Baladas de los 80s y 90s",        inicio:0,  fin:6,  horario:"00:00 - 06:00", contenido:"Baladas Americanas en inglés", relacion:"Entiende las baladas como historias personales y motores de la madrugada." },
+    { id:"tito-gonzalez", frases:"https://radiochar.com/frases-the-wonders.json",   nombre:"Tito González",   programa:"The Wonders",      subtitulo:"Éxitos de los 90s",               inicio:6,  fin:12, horario:"06:00 - 12:00", contenido:"Rock y pop de los 90s en inglés", relacion:"Ve los 90s como la era dorada del color y la libertad; para él, el pop de esta década es el motor que enciende cualquier mañana." },
+    { id:"salma-cifuentes", frases:"https://radiochar.com/frases-pateando-piedras.json", nombre:"Salma Cifuentes", programa:"Pateando Piedras", subtitulo:"Rock en español de los 80s y 90s",inicio:12, fin:15, horario:"12:00 - 15:00", contenido:"Rock y Pop en español", relacion:"Para ella, el rock y el pop en español es el grito de una generación que no se calla; es identidad pura tallada en distorsión y letras con sentido." },
+    { id:"jhon-martin", frases:"https://radiochar.com/frases-rockstars.json",     nombre:"Jhon Martin",     programa:"Rockstars",        subtitulo:"Rock de los 80s",                 inicio:15, fin:20, horario:"15:00 - 20:00", contenido:"Rock de los 80s", relacion:"Considera los años 80 como el pico máximo de la potencia musical; para él, el rock de esta era es una religión que se predica con el volumen al máximo." },
+    { id:"miranda-fuentes", frases:"https://radiochar.com/frases-hits-dont-lie.json", nombre:"Miranda Fuentes", programa:"Hits Don't Lie",   subtitulo:"Hits de los 80s y 90s",           inicio:20, fin:24, horario:"20:00 - 00:00", contenido:"Hits 80s/90s en inglés", relacion:"Ve los hits del rock de los 80 y 90 como joyas atemporales; para ella, esta música es la banda sonora perfecta para cerrar el día con estilo y profundidad." }
   ];
   var ROTACION_MS = 180000; // respaldo: cambia cada 3 minutos si no hay canción nueva
 
@@ -607,7 +618,67 @@
     var s = (artista + " " + titulo).toLowerCase();
     return FILTROS.some(function(f){ return s.indexOf(f) !== -1; });
   }
+
+  /* ===== Marquesina: comentario del DJ de cada canción, una sola vez ===== */
+  var cacheFrases = {};
+  function normalizarFrase(t){
+    return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+  }
+  function extraerFrases(texto){
+    try {
+      var p = JSON.parse(texto);
+      var d = p.frases_por_cancion || (p.programa && p.programa.frases_por_cancion) || p;
+      if (Array.isArray(d)) return d;
+    } catch(e){}
+    var res = [], bloques = texto.match(/\{[\s\S]*?\}/g) || [];
+    bloques.forEach(function(b){
+      var a = b.match(/"artista"\s*:\s*"((?:\\.|[^"\\])*)"/i);
+      var t = b.match(/"(?:cancion|titulo)"\s*:\s*"((?:\\.|[^"\\])*)"/i);
+      var f = b.match(/"frase"\s*:\s*"((?:\\.|[^"\\])*)"/i);
+      if (a && t && f) res.push({artista:a[1].replace(/\\"/g,'"'), cancion:t[1].replace(/\\"/g,'"'), frase:f[1].replace(/\\"/g,'"')});
+    });
+    return res;
+  }
+  function buscarFrase(dj, artista, titulo){
+    var cargar = cacheFrases[dj.id] || (cacheFrases[dj.id] =
+      fetch(dj.frases + "?v=" + Date.now()).then(function(r){ return r.text(); })
+        .then(function(t){ return extraerFrases(t.replace(/[\u0000-\u001F\u007F-\u009F]/g,"")); })
+        .catch(function(){ return []; }));
+    return cargar.then(function(lista){
+      var na = normalizarFrase(artista), nt = normalizarFrase(titulo);
+      var exacta = lista.find(function(x){
+        return normalizarFrase(x.artista) === na && normalizarFrase(x.cancion || x.titulo) === nt;
+      });
+      if (exacta) return exacta.frase;
+      var flexible = lista.find(function(x){
+        var xa = normalizarFrase(x.artista), xt = normalizarFrase(x.cancion || x.titulo);
+        return xa && xt && (na.indexOf(xa) !== -1 || xa.indexOf(na) !== -1) && (nt.indexOf(xt) !== -1 || xt.indexOf(nt) !== -1);
+      });
+      return flexible ? flexible.frase : null;
+    });
+  }
+  var marquesinaAnim = null;
+  function mostrarMarquesina(artista, titulo){
+    var dj = djActual();
+    buscarFrase(dj, artista, titulo).then(function(frase){
+      if (!frase) return;
+      var franja = document.getElementById("marquesina");
+      var texto = document.getElementById("marquesinaTexto");
+      texto.innerHTML = '<span class="marquesina-punto"></span><strong>' + dj.nombre + ':</strong> ' + escapar(frase);
+      franja.classList.add("visible");
+      if (marquesinaAnim) marquesinaAnim.cancel();
+      var ancho = texto.scrollWidth, recorrido = window.innerWidth + ancho;
+      var duracion = Math.max(14000, recorrido * 11);
+      marquesinaAnim = texto.animate(
+        [{transform:"translateX(" + window.innerWidth + "px)"},
+         {transform:"translateX(-" + ancho + "px)"}],
+        {duration:duracion, easing:"linear", fill:"forwards"});
+      marquesinaAnim.onfinish = function(){ franja.classList.remove("visible"); };
+    });
+  }
+
   function pintarCancion(artista, titulo){
+    mostrarMarquesina(artista, titulo);
     document.getElementById("cancionTitulo").textContent = titulo;
     document.getElementById("cancionArtista").textContent = artista;
     document.title = artista + " - " + titulo + " | RADIOCHAR";

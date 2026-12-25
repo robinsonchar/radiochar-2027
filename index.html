@@ -54,13 +54,7 @@
   .boton-play.sonando .icono-play{display:none}
   .boton-play.sonando .icono-pausa{display:block}
 
-  /* Ecualizador real (analizador de audio), esquina inferior derecha */
-  .ecualizador{position:absolute;right:44px;bottom:40px;z-index:4;display:flex;align-items:flex-end;gap:5px}
-  .eq-columna{display:flex;flex-direction:column-reverse;gap:2px}
-  .eq-bloque{width:9px;height:3px;background:#3ddc3d;opacity:.14}
-  .eq-bloque.medio{background:#e8e33d}
-  .eq-bloque.alto{background:#e83d3d}
-  .boton-mute{position:absolute;top:34px;right:44px;z-index:6;width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,255,255,.75);background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center;transition:transform .18s ease,background .18s ease}
+  .boton-mute{position:relative;width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,255,255,.75);background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center;transition:transform .18s ease,background .18s ease}
   .boton-mute:hover{transform:scale(1.06);background:rgba(0,0,0,.55)}
   .boton-mute svg{width:23px;height:23px;fill:currentColor}
   .boton-mute .icono-silencio{display:none}
@@ -108,11 +102,18 @@
 
 
 
-  /* ============ MENÚ SUPERIOR FIJO ============ */
-  .menu-superior{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;justify-content:center;gap:30px;padding:22px 24px 22px 300px;transition:background .35s ease,padding .35s ease}
-  .menu-superior.con-fondo{background:rgba(5,5,5,.88);backdrop-filter:blur(14px);padding:14px 24px;border-bottom:1px solid rgba(255,255,255,.1)}
-  .menu-superior a{color:#fff;text-decoration:none;font-size:16px;font-weight:300;letter-spacing:.02em;white-space:nowrap;text-shadow:0 1px 10px rgba(0,0,0,.8)}
-  .menu-superior a:hover{text-decoration:underline;text-underline-offset:5px}
+  /* ============ MENÚ HAMBURGUESA ============ */
+  .controles-superiores{position:fixed;top:26px;right:36px;z-index:75;display:flex;flex-direction:column;align-items:center;gap:14px}
+  .boton-hamburguesa{width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,255,255,.75);background:rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;transition:transform .18s ease,background .18s ease}
+  .boton-hamburguesa:hover{transform:scale(1.06);background:rgba(0,0,0,.55)}
+  .boton-hamburguesa span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;transition:transform .3s ease,opacity .3s ease}
+  .boton-hamburguesa.abierto span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .boton-hamburguesa.abierto span:nth-child(2){opacity:0}
+  .boton-hamburguesa.abierto span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .menu-desplegable{position:absolute;top:0;right:64px;display:flex;flex-direction:column;gap:4px;padding:20px 26px;background:rgba(5,5,5,.92);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity .3s ease,transform .3s ease}
+  .menu-desplegable.abierto{opacity:1;pointer-events:auto;transform:none}
+  .menu-desplegable a{color:#fff;text-decoration:none;font-size:18px;font-weight:300;padding:7px 0;white-space:nowrap}
+  .menu-desplegable a:hover{text-decoration:underline;text-underline-offset:5px}
   section[id]{scroll-margin-top:64px}
   /* ============ MINI REPRODUCTOR FIJO ============ */
   .mini-reproductor{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;gap:18px;padding:12px 28px;background:rgba(5,5,5,.88);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.14);transform:translateY(110%);transition:transform .45s cubic-bezier(.22,.8,.24,1)}
@@ -127,10 +128,6 @@
   .mini-play .icono-pausa{display:none}
   body.sonando .mini-play .icono-play{display:none}
   body.sonando .mini-play .icono-pausa{display:block}
-  .mini-ecualizador{display:flex;align-items:flex-end;gap:3px;flex:0 0 auto}
-  .mini-ecualizador .eq-bloque{width:6px;height:2px}
-  .mini-ecualizador .eq-columna{gap:1px}
-  .mini-encabina{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#ddd;flex:0 0 auto}
   /* ============ PROGRAMACIÓN: collage de DJs ============ */
   .programacion{background:#050505;padding:96px 0 0;border-top:1px solid rgba(255,255,255,.07)}
   .programacion-cabecera{max-width:1280px;margin:0 auto;padding:0 64px}
@@ -152,7 +149,11 @@
   .collage-programa{margin-top:6px;font-size:19px;color:#eee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease}
   .collage-horario{margin-top:3px;font-size:16px;color:#c9c9c9;white-space:nowrap;opacity:0;transform:translateY(8px);transition:opacity .5s ease .05s,transform .5s ease .05s}
   .collage-panel:hover .collage-programa,.collage-panel.activo .collage-programa,
-  .collage-panel:hover .collage-horario,.collage-panel.activo .collage-horario{opacity:1;transform:none}
+  .collage-panel:hover .collage-horario,.collage-panel.activo .collage-horario,
+  .collage-panel:hover .collage-contenido,.collage-panel.activo .collage-contenido,
+  .collage-panel:hover .collage-relacion,.collage-panel.activo .collage-relacion{opacity:1;transform:none}
+  .collage-contenido{margin-top:12px;font-size:16px;font-weight:600;color:#fff;opacity:0;transform:translateY(8px);transition:opacity .5s ease .1s,transform .5s ease .1s}
+  .collage-relacion{margin-top:6px;font-size:15px;font-style:italic;line-height:1.45;color:#ddd;max-width:340px;opacity:0;transform:translateY(8px);transition:opacity .5s ease .15s,transform .5s ease .15s}
   .collage-panel.activo{box-shadow:inset 0 -4px 0 var(--rojo)}
 
   /* ============ BLOG: última historia ============ */
@@ -226,7 +227,11 @@
   .chat-popup-cerrar{background:none;border:none;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:2px 6px}
   .comunidad-chat{flex:1;width:100%;border:none;background:#111}
   button.comunidad-boton{background:transparent;font-family:inherit;cursor:pointer}
-  .footer{background:#000;padding:56px 64px 124px;border-top:1px solid rgba(255,255,255,.1)}
+  .footer{background:#000;padding:64px 64px 124px;border-top:1px solid rgba(255,255,255,.1);text-align:center}
+  .footer-texto{color:#ccc;font-size:18px;font-weight:300;line-height:1.6}
+  .footer-texto-menor{margin-top:14px;color:#999;font-size:15px}
+  .footer-texto a{color:#bbb;text-decoration:none}
+  .footer-texto a:hover{color:#fff}
   .footer-interior{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
   .footer-logo{font-size:34px;font-weight:800;letter-spacing:-.02em}
   .footer-logo span{color:var(--rojo)}
@@ -262,9 +267,8 @@
     .cancion-artista{font-size:15px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .boton-play{margin-top:10px;width:40px;height:40px}
     .boton-play svg{width:17px;height:17px}
-    .ecualizador{right:20px;bottom:26px;gap:3px}
-    .ecualizador .eq-bloque{width:7px}
-    .boton-mute{top:18px;right:20px;width:42px;height:42px}
+    .boton-mute{width:42px;height:42px}
+    .boton-hamburguesa{width:42px;height:42px}
     .ultimas{padding:64px 22px 72px}
     .ultimas-grid{display:flex;overflow-x:auto;gap:18px;margin-top:38px;padding-bottom:10px;scrollbar-width:none}
     .ultima-card{flex:0 0 150px}
@@ -285,7 +289,8 @@
     .collage-panel:hover,.collage-panel.activo{flex:none}
     .collage-info{left:20px;bottom:18px}
     .collage-nombre{font-size:24px}
-    .collage-programa,.collage-horario{opacity:1;transform:none}
+    .collage-programa,.collage-horario,.collage-contenido,.collage-relacion{opacity:1;transform:none}
+    .collage-panel{height:auto;min-height:230px}
     .blog{padding:64px 22px}
     .blog-tarjeta{grid-template-columns:1fr;gap:28px;margin-top:38px}
     .blog-foto{width:100%;height:auto;aspect-ratio:16/9}
@@ -298,25 +303,28 @@
     .comunidad-interior{grid-template-columns:1fr;gap:36px}
     .footer{padding:48px 22px 116px}
     .mini-reproductor{padding:10px 16px;gap:12px}
-    .mini-encabina{display:none}
-    .mini-caratula{width:42px;height:42px}
-    .menu-superior{justify-content:flex-start;gap:24px;overflow-x:auto;padding:16px 18px;scrollbar-width:none}
-    .menu-superior a{font-size:15px}
+      .mini-caratula{width:42px;height:42px}
+    .controles-superiores{top:16px;right:18px;gap:10px}
     .en-construccion{padding:64px 24px}
   }
 </style>
 </head>
 <body>
 
-<nav class="menu-superior" id="menuSuperior" aria-label="Secciones de Radiochar">
-  <a href="#programacion">Programación</a>
-  <a href="#ultimas">Historial en vivo</a>
-  <a href="#top10">Conteo diario</a>
-  <a href="#blog">Blog</a>
-  <a href="#sabias">El dato del día</a>
-  <a href="#pide">Tu turno</a>
-  <a href="#comunidad">Comunidad</a>
-</nav>
+<div class="controles-superiores">
+  <button class="boton-hamburguesa" id="botonMenu" aria-label="Abrir menú" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="menu-desplegable" id="menuDesplegable" aria-label="Secciones de Radiochar">
+    <a href="#programacion">Programación</a>
+    <a href="#ultimas">Historial en vivo</a>
+    <a href="#top10">Conteo diario</a>
+    <a href="#blog">Blog</a>
+    <a href="#sabias">El dato del día</a>
+    <a href="#pide">Tu turno</a>
+    <a href="#comunidad">Comunidad</a>
+  </nav>
+</div>
 <header class="cabecera" id="cabecera">
   <div class="cabecera-fondos" aria-hidden="true">
     <div class="cabecera-fondo activa"></div>
@@ -356,23 +364,20 @@
     <svg class="icono-silencio" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4-2.7-2.7z"/></svg>
   </button>
 
-  <div class="ecualizador" id="ecualizador" aria-hidden="true"></div>
 
   <audio id="radio" preload="auto" crossorigin="anonymous" src="https://cast2.my-control-panel.com/proxy/robinson/stream"></audio>
 </header>
 
 <div class="mini-reproductor" id="miniReproductor" aria-label="Mini reproductor de Radiochar">
   <img class="mini-caratula" id="miniCaratula" alt="Carátula de la canción al aire">
-  <div class="mini-datos">
-    <div class="mini-titulo" id="miniTitulo">Radiochar</div>
-    <div class="mini-artista" id="miniArtista">Éxitos de los 80s y 90s</div>
-  </div>
-  <span class="mini-encabina"><span class="punto-rojo"></span>En cabina</span>
-  <div class="mini-ecualizador" id="miniEcualizador" aria-hidden="true"></div>
   <button class="mini-play" id="miniPlay" aria-label="Escuchar o pausar Radiochar">
     <svg class="icono-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
     <svg class="icono-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
   </button>
+  <div class="mini-datos">
+    <div class="mini-titulo" id="miniTitulo">Radiochar</div>
+    <div class="mini-artista" id="miniArtista">Éxitos de los 80s y 90s</div>
+  </div>
 </div>
 
 <section class="programacion" id="programacion">
@@ -494,24 +499,9 @@
   <iframe class="comunidad-chat" id="chat-en-vivo" title="Chat en vivo de Radiochar"></iframe>
 </div>
 <footer class="footer">
-  <div class="footer-interior">
-    <div>
-      <p class="footer-slogan">Somos La emisora online #1 en Latinoamérica.<br>Transmitiendo 24/7 desde 2011 en HD.</p>
-    </div>
-    <nav class="footer-enlaces">
-      <a href="#programacion">Programación</a>
-      <a href="#ultimas">Historial en vivo</a>
-      <a href="#top10">Conteo diario</a>
-      <a href="#blog">Blog</a>
-      <a href="#sabias">El dato del día</a>
-      <a href="#pide">Tu turno</a>
-      <a href="#comunidad">Comunidad</a>
-    </nav>
-  </div>
-  <div class="footer-creditos">
-    <span>© <span id="footer-ano">2026</span> Radiochar. Todos los derechos reservados.</span>
-    <span>Powered by <a href="https://www.robinsonchar.online/" target="_blank" rel="noopener">robinsonchar</a></span>
-  </div>
+  <p class="footer-texto">Somos La emisora online #1 en Latinoamérica.<br>Transmitiendo 24/7 desde 2011 en HD.</p>
+  <p class="footer-texto footer-texto-menor">© <span id="footer-ano">2026</span> Radiochar. Todos los derechos reservados.</p>
+  <p class="footer-texto footer-texto-menor">Powered by <a href="https://www.robinsonchar.online/" target="_blank" rel="noopener">robinsonchar</a></p>
 </footer>
 
 <script>
@@ -519,11 +509,11 @@
   "use strict";
 
   var DJS = [
-    { id:"karol-morales",   nombre:"Karol Morales",   programa:"Lover City",       subtitulo:"Baladas de los 80s y 90s",        inicio:0,  fin:6,  horario:"00:00 - 06:00" },
-    { id:"tito-gonzalez",   nombre:"Tito González",   programa:"The Wonders",      subtitulo:"Éxitos de los 90s",               inicio:6,  fin:12, horario:"06:00 - 12:00" },
-    { id:"salma-cifuentes", nombre:"Salma Cifuentes", programa:"Pateando Piedras", subtitulo:"Rock en español de los 80s y 90s",inicio:12, fin:15, horario:"12:00 - 15:00" },
-    { id:"jhon-martin",     nombre:"Jhon Martin",     programa:"Rockstars",        subtitulo:"Rock de los 80s",                 inicio:15, fin:20, horario:"15:00 - 20:00" },
-    { id:"miranda-fuentes", nombre:"Miranda Fuentes", programa:"Hits Don't Lie",   subtitulo:"Hits de los 80s y 90s",           inicio:20, fin:24, horario:"20:00 - 00:00" }
+    { id:"karol-morales",   nombre:"Karol Morales",   programa:"Lover City",       subtitulo:"Baladas de los 80s y 90s",        inicio:0,  fin:6,  horario:"00:00 - 06:00", contenido:"Baladas Americanas en inglés", relacion:"Entiende las baladas como historias personales y motores de la madrugada." },
+    { id:"tito-gonzalez",   nombre:"Tito González",   programa:"The Wonders",      subtitulo:"Éxitos de los 90s",               inicio:6,  fin:12, horario:"06:00 - 12:00", contenido:"Rock y pop de los 90s en inglés", relacion:"Ve los 90s como la era dorada del color y la libertad; para él, el pop de esta década es el motor que enciende cualquier mañana." },
+    { id:"salma-cifuentes", nombre:"Salma Cifuentes", programa:"Pateando Piedras", subtitulo:"Rock en español de los 80s y 90s",inicio:12, fin:15, horario:"12:00 - 15:00", contenido:"Rock y Pop en español", relacion:"Para ella, el rock y el pop en español es el grito de una generación que no se calla; es identidad pura tallada en distorsión y letras con sentido." },
+    { id:"jhon-martin",     nombre:"Jhon Martin",     programa:"Rockstars",        subtitulo:"Rock de los 80s",                 inicio:15, fin:20, horario:"15:00 - 20:00", contenido:"Rock de los 80s", relacion:"Considera los años 80 como el pico máximo de la potencia musical; para él, el rock de esta era es una religión que se predica con el volumen al máximo." },
+    { id:"miranda-fuentes", nombre:"Miranda Fuentes", programa:"Hits Don't Lie",   subtitulo:"Hits de los 80s y 90s",           inicio:20, fin:24, horario:"20:00 - 00:00", contenido:"Hits 80s/90s en inglés", relacion:"Ve los hits del rock de los 80 y 90 como joyas atemporales; para ella, esta música es la banda sonora perfecta para cerrar el día con estilo y profundidad." }
   ];
   var ROTACION_MS = 180000; // respaldo: cambia cada 3 minutos si no hay canción nueva
 
@@ -747,6 +737,8 @@
           '<div class="collage-nombre">' + dj.nombre.replace(' ', '<br>') + '</div>' +
           '<div class="collage-programa">Con <em>' + dj.programa + '</em></div>' +
           '<div class="collage-horario">' + dj.horario + ' Col/Per/Ecu</div>' +
+          '<div class="collage-contenido">' + dj.contenido + '</div>' +
+          '<div class="collage-relacion">“' + dj.relacion + '”</div>' +
         '</div></article>';
     }).join("");
   }
@@ -811,15 +803,14 @@
       '<article class="top10-numero1">' +
         '<div class="ultima-portada"><img id="top10Portada1" alt="Portada de ' + escapar(uno.title) + '"><span class="top10-rank">1</span></div>' +
         '<div class="ultima-titulo">' + escapar(uno.title) + '</div>' +
-        '<div class="ultima-artista">' + escapar(uno.artist) + ' <span class="top10-ano" id="top10Ano1"></span></div>' +
+        '<div class="ultima-artista">' + escapar(uno.artist) + ' - <span class="top10-ano" id="top10Ano1"></span></div>' +
       '</article><div class="top10-lista">';
     for (var k = 1; k < top.length; k++){
       html += '<div class="top10-fila">' +
         '<span class="top10-puesto">' + (k + 1) + '</span>' +
         '<img alt="Portada de ' + escapar(top[k].title) + '" data-artista="' + escapar(top[k].artist) + '" data-titulo="' + escapar(top[k].title) + '">' +
         '<div class="top10-datos"><div class="top10-titulo">' + escapar(top[k].title) + '</div>' +
-        '<div class="top10-artista">' + escapar(top[k].artist) + '</div></div>' +
-        '<span class="top10-ano"></span></div>';
+        '<div class="top10-artista">' + escapar(top[k].artist) + ' - <span class="top10-ano"></span></div></div></div>';
     }
     html += '</div>';
     var layout = document.getElementById("top10Layout");
@@ -897,76 +888,6 @@
   /* ===== Reproductor ===== */
   var audio = document.getElementById("radio");
   var boton = document.getElementById("botonPlay");
-  /* ===== Ecualizador real: sigue los golpes de la música ===== */
-  /* Ecualizador tipo Winamp: bloques apilados con bloque superior flotante (peak) */
-  var COLUMNAS_EQ = 12;
-  function construirEcualizador(id, bloques){
-    var cont = document.getElementById(id);
-    var columnas = [];
-    for (var c=0;c<COLUMNAS_EQ;c++){
-      var col = document.createElement("div");
-      col.className = "eq-columna";
-      var celdas = [];
-      for (var b=0;b<bloques;b++){
-        var bloque = document.createElement("span");
-        bloque.className = "eq-bloque" + (b >= bloques*0.82 ? " alto" : (b >= bloques*0.55 ? " medio" : ""));
-        col.appendChild(bloque);
-        celdas.push(bloque);
-      }
-      cont.appendChild(col);
-      columnas.push(celdas);
-    }
-    return columnas;
-  }
-  var eqPrincipal = construirEcualizador("ecualizador", 14);
-  var eqMini = construirEcualizador("miniEcualizador", 9);
-  var picos = [], esperaPico = [];
-  for (var p=0;p<COLUMNAS_EQ;p++){ picos.push(0); esperaPico.push(0); }
-  function pintarColumna(celdas, nivel, pico){
-    var encendidos = Math.round(nivel * celdas.length);
-    var bloquePico = Math.min(celdas.length - 1, Math.round(pico * celdas.length));
-    for (var b=0;b<celdas.length;b++){
-      celdas[b].style.opacity = (b < encendidos || b === bloquePico) ? "1" : "0.14";
-    }
-  }
-  var ctxAudio = null, analizador = null, datosAudio = null;
-  function iniciarAnalizador(){
-    if (ctxAudio){ if (ctxAudio.state === "suspended") ctxAudio.resume(); return; }
-    try {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      ctxAudio = new AC();
-      var fuente = ctxAudio.createMediaElementSource(audio);
-      analizador = ctxAudio.createAnalyser();
-      analizador.fftSize = 512;
-      analizador.smoothingTimeConstant = 0.72;
-      fuente.connect(analizador);
-      analizador.connect(ctxAudio.destination);
-      datosAudio = new Uint8Array(analizador.frequencyBinCount);
-      requestAnimationFrame(dibujarEcualizador);
-    } catch(e){ ctxAudio = null; analizador = null; }
-  }
-  function dibujarEcualizador(){
-    requestAnimationFrame(dibujarEcualizador);
-    if (!analizador) return;
-    analizador.getByteFrequencyData(datosAudio);
-    var sr = ctxAudio.sampleRate, n = COLUMNAS_EQ, ahora = performance.now();
-    for (var i=0;i<n;i++){
-      // Bandas logarítmicas de 45 Hz a 12 kHz: graves a la izquierda, agudos a la derecha
-      var f1 = 45 * Math.pow(12000/45, i/n), f2 = 45 * Math.pow(12000/45, (i+1)/n);
-      var b1 = Math.max(1, Math.floor(f1 * analizador.fftSize / sr));
-      var b2 = Math.max(b1+1, Math.floor(f2 * analizador.fftSize / sr));
-      var max = 0;
-      for (var b=b1;b<b2 && b<datosAudio.length;b++) if (datosAudio[b] > max) max = datosAudio[b];
-      var nivel = audio.paused ? 0 : Math.pow(max/255, 1.2);
-      // Bloque flotante estilo Winamp: sube con la barra, espera y cae despacio
-      if (nivel >= picos[i]){ picos[i] = nivel; esperaPico[i] = ahora + 380; }
-      else if (ahora > esperaPico[i]){ picos[i] = Math.max(nivel, picos[i] - 0.006); }
-      pintarColumna(eqPrincipal[i], nivel, picos[i]);
-      pintarColumna(eqMini[i], nivel, picos[i]);
-    }
-  }
-
   /* ===== Botón silenciar (mute): la radio sigue sonando, sin detenerla ===== */
   var botonMute = document.getElementById("botonMute");
   botonMute.addEventListener("click", function(){
@@ -979,7 +900,6 @@
 
   boton.addEventListener("click", function(){
     if (audio.paused){
-      iniciarAnalizador();
       audio.play().catch(function(){
         audio.src = "https://cast2.my-control-panel.com/proxy/robinson/stream?t=" + Date.now();
         audio.play().catch(function(){});
@@ -1168,12 +1088,21 @@
     });
   })();
 
-  /* ===== Menú superior: fondo al bajar ===== */
+  /* ===== Menú hamburguesa ===== */
   (function(){
-    var menu = document.getElementById("menuSuperior");
-    function revisarMenu(){ menu.classList.toggle("con-fondo", window.scrollY > 60); }
-    window.addEventListener("scroll", revisarMenu, {passive:true});
-    revisarMenu();
+    var boton = document.getElementById("botonMenu");
+    var menu = document.getElementById("menuDesplegable");
+    function alternar(abrir){
+      menu.classList.toggle("abierto", abrir);
+      boton.classList.toggle("abierto", abrir);
+      boton.setAttribute("aria-expanded", abrir ? "true" : "false");
+      boton.setAttribute("aria-label", abrir ? "Cerrar menú" : "Abrir menú");
+    }
+    boton.addEventListener("click", function(){ alternar(!menu.classList.contains("abierto")); });
+    menu.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ alternar(false); }); });
+    document.addEventListener("click", function(e){
+      if (menu.classList.contains("abierto") && !e.target.closest(".controles-superiores")) alternar(false);
+    });
   })();
 </script>
 </body>

@@ -633,7 +633,7 @@
     var el = document.getElementById("djHoraUsuario");
     function pintarHora(){
       var ahora = new Date();
-      var hora = ahora.toLocaleTimeString("es-CO",{hour:"numeric",minute:"2-digit"});
+      var hora = ahora.toLocaleTimeString("es-CO",{hour:"2-digit",minute:"2-digit",hour12:false});
       el.textContent = "Tu hora: " + hora;
     }
     pintarHora();

@@ -36,6 +36,7 @@
   .dj-presenta,.dj-horario{font-size:clamp(20px,2vw,38px);font-weight:400;line-height:1.25;letter-spacing:-.015em;white-space:nowrap;text-shadow:0 2px 14px rgba(0,0,0,.65)}
   .dj-presenta{margin-top:20px}
   .dj-horario{margin-top:4px}
+  .dj-hora-usuario{margin-top:6px;font-size:clamp(15px,1.3vw,20px);font-weight:300;color:#ddd;text-shadow:0 2px 14px rgba(0,0,0,.8)}
   .dj-subtitulo{display:none}
 
   /* Reproductor abajo a la izquierda */
@@ -120,6 +121,7 @@
   .marquesina.visible{opacity:1}
   .marquesina-texto{white-space:nowrap;font-size:19px;font-weight:300;color:#fff;will-change:transform}
   .marquesina-texto strong{font-weight:600}
+  .marquesina-texto em{font-style:italic}
   .marquesina-punto{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--rojo);margin-right:12px;animation:pulso-rojo 1.6s ease-in-out infinite}
 
   /* ============ MINI REPRODUCTOR FIJO ============ */
@@ -148,19 +150,23 @@
   .collage-panel:hover .collage-foto,.collage-panel.activo .collage-foto{filter:grayscale(1) brightness(1)}
   .collage-panel:hover .collage-foto.alt{opacity:1}
   .collage-velo{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,0) 46%)}
-  .collage-info{position:absolute;left:26px;right:18px;bottom:28px;z-index:2}
+  .collage-info{position:absolute;left:22px;right:22px;bottom:24px;z-index:2}
   .collage-encabina{display:none;align-items:center;gap:9px;margin-bottom:12px;padding:7px 16px;border:2px solid #fff;border-radius:999px;font-size:14px;font-weight:600;background:rgba(0,0,0,.3)}
   .collage-panel.activo .collage-encabina{display:inline-flex}
   .collage-encabina .punto-rojo{width:11px;height:11px}
   .collage-nombre{font-size:27px;font-weight:300;letter-spacing:-.02em;line-height:1.08;text-shadow:0 2px 16px rgba(0,0,0,.7)}
-  .collage-programa{margin-top:6px;font-size:19px;color:#eee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease}
-  .collage-horario{margin-top:3px;font-size:16px;color:#c9c9c9;white-space:nowrap;opacity:0;transform:translateY(8px);transition:opacity .5s ease .05s,transform .5s ease .05s}
+  .collage-programa{margin-top:6px;font-size:19px;color:#eee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;max-height:0;margin-top:0;overflow:hidden;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease,max-height .6s ease,margin-top .6s ease}
+  .collage-horario{margin-top:3px;font-size:16px;color:#c9c9c9;white-space:nowrap;opacity:0;max-height:0;margin-top:0;overflow:hidden;transform:translateY(8px);transition:opacity .5s ease .05s,transform .5s ease .05s,max-height .6s ease,margin-top .6s ease}
   .collage-panel:hover .collage-programa,.collage-panel.activo .collage-programa,
   .collage-panel:hover .collage-horario,.collage-panel.activo .collage-horario,
   .collage-panel:hover .collage-contenido,.collage-panel.activo .collage-contenido,
   .collage-panel:hover .collage-relacion,.collage-panel.activo .collage-relacion{opacity:1;transform:none}
-  .collage-contenido{margin-top:12px;font-size:16px;font-weight:600;color:#fff;opacity:0;transform:translateY(8px);transition:opacity .5s ease .1s,transform .5s ease .1s}
-  .collage-relacion{margin-top:6px;font-size:15px;font-style:italic;line-height:1.45;color:#ddd;max-width:340px;opacity:0;transform:translateY(8px);transition:opacity .5s ease .15s,transform .5s ease .15s}
+  .collage-panel:hover .collage-programa,.collage-panel.activo .collage-programa{max-height:40px;margin-top:6px}
+  .collage-panel:hover .collage-horario,.collage-panel.activo .collage-horario{max-height:32px;margin-top:3px}
+  .collage-panel:hover .collage-contenido,.collage-panel.activo .collage-contenido{max-height:48px;margin-top:12px}
+  .collage-panel:hover .collage-relacion,.collage-panel.activo .collage-relacion{max-height:180px;margin-top:6px}
+  .collage-contenido{margin-top:12px;font-size:16px;font-weight:600;color:#fff;opacity:0;max-height:0;margin-top:0;overflow:hidden;transform:translateY(8px);transition:opacity .5s ease .1s,transform .5s ease .1s,max-height .6s ease,margin-top .6s ease}
+  .collage-relacion{margin-top:6px;font-size:15px;font-style:italic;line-height:1.45;color:#ddd;opacity:0;max-height:0;margin-top:0;overflow:hidden;transform:translateY(8px);transition:opacity .5s ease .15s,transform .5s ease .15s,max-height .6s ease,margin-top .6s ease}
   .collage-panel.activo{box-shadow:inset 0 -4px 0 var(--rojo)}
 
   /* ============ BLOG: última historia ============ */
@@ -296,7 +302,8 @@
     .collage-panel:hover,.collage-panel.activo{flex:none}
     .collage-info{left:20px;bottom:18px}
     .collage-nombre{font-size:24px}
-    .collage-programa,.collage-horario,.collage-contenido,.collage-relacion{opacity:1;transform:none}
+    .collage-programa,.collage-horario,.collage-contenido,.collage-relacion{opacity:1;transform:none;max-height:none}
+    .collage-programa{margin-top:6px}.collage-horario{margin-top:3px}.collage-contenido{margin-top:12px}.collage-relacion{margin-top:6px}
     .collage-panel{height:auto;min-height:230px}
     .blog{padding:64px 22px}
     .blog-tarjeta{grid-template-columns:1fr;gap:28px;margin-top:38px}
@@ -351,6 +358,7 @@
     <h1 class="dj-nombre" id="djNombre">Radiochar</h1>
     <div class="dj-presenta" id="djPresenta">Con <em>Radiochar</em></div>
     <div class="dj-horario" id="djHorario">--:-- - --:-- Col/Per/Ecu</div>
+    <div class="dj-hora-usuario" id="djHoraUsuario"></div>
     <div class="dj-subtitulo" id="djSubtitulo">Éxitos de los 80s y 90s</div>
   </div>
 
@@ -619,6 +627,19 @@
     return FILTROS.some(function(f){ return s.indexOf(f) !== -1; });
   }
 
+
+  /* ===== Hora local del usuario, bajo el horario de la franja ===== */
+  (function(){
+    var el = document.getElementById("djHoraUsuario");
+    function pintarHora(){
+      var ahora = new Date();
+      var hora = ahora.toLocaleTimeString("es-CO",{hour:"numeric",minute:"2-digit"});
+      el.textContent = "Tu hora: " + hora;
+    }
+    pintarHora();
+    setInterval(pintarHora, 20000);
+  })();
+
   /* ===== Marquesina: comentario del DJ de cada canción, una sola vez ===== */
   var cacheFrases = {};
   function normalizarFrase(t){
@@ -664,7 +685,7 @@
       if (!frase) return;
       var franja = document.getElementById("marquesina");
       var texto = document.getElementById("marquesinaTexto");
-      texto.innerHTML = '<span class="marquesina-punto"></span><strong>' + dj.nombre + ':</strong> ' + escapar(frase);
+      texto.innerHTML = '<span class="marquesina-punto"></span><strong>Lo que dice ' + dj.nombre.split(" ")[0] + ' en cabina:</strong> <em>“' + escapar(frase) + '”</em>';
       franja.classList.add("visible");
       if (marquesinaAnim) marquesinaAnim.cancel();
       var ancho = texto.scrollWidth, recorrido = window.innerWidth + ancho;

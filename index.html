@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RADIOCHAR 2027 — La emisora online de los 80s y 90s</title>
 <meta name="description" content="Radiochar: éxitos de los 80s y 90s las 24 horas, con DJs virtuales en cabina. Lover City, The Wonders, Pateando Piedras, Rockstars y Hits Don't Lie.">
+<meta name="theme-color" content="#f0c703">
+<link rel="icon" type="image/svg+xml" href="assets/logo-radiochar.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -25,7 +27,8 @@
     linear-gradient(to right,rgba(0,0,0,.82) 0%,rgba(0,0,0,.45) 34%,rgba(0,0,0,0) 60%),
     linear-gradient(to top,rgba(0,0,0,.78) 0%,rgba(0,0,0,0) 36%),
     linear-gradient(to bottom,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 18%)}
-  .cabecera-logo{position:absolute;top:36px;left:64px;width:230px;z-index:5;filter:brightness(0) invert(1);opacity:.96}
+  .cabecera-logo{position:absolute;top:30px;left:64px;width:140px;z-index:5}
+  .cabecera-logo img{width:100%;height:auto;border-radius:16px;box-shadow:0 14px 36px rgba(0,0,0,.45)}
 
   .dj-info{position:absolute;left:64px;top:23%;z-index:4;max-width:720px}
   .pastilla{display:inline-flex;align-items:center;gap:11px;padding:9px 21px;border-radius:999px;font-size:18px;font-weight:600;line-height:1}
@@ -270,7 +273,8 @@
     .cabecera-velo{background:
       linear-gradient(to bottom,rgba(0,0,0,.62) 0%,rgba(0,0,0,0) 26%),
       linear-gradient(to top,rgba(0,0,0,.94) 0%,rgba(0,0,0,.55) 46%,rgba(0,0,0,0) 72%)}
-    .cabecera-logo{top:20px;left:22px;width:168px}
+    .cabecera-logo{top:18px;left:22px;width:96px}
+    .cabecera-logo img{border-radius:12px}
     .dj-info{left:22px;right:22px;top:auto;bottom:212px;max-width:none}
     .pastilla{font-size:15px;padding:8px 17px;gap:8px}
     .punto-rojo{width:12px;height:12px}
@@ -356,8 +360,9 @@
   </div>
   <div class="cabecera-velo" aria-hidden="true"></div>
 
-  <img class="cabecera-logo" alt="Radiochar"
-       src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHUtTEFGPRbqVpElB4IrEaW0Y4DJb6_wZwOS24Ns35md-ptU1l8644raWJ67ASFkb3c5gtQQR__wCoE3NNDwO76jBHve4H63CCySYCH3E49e_o-ANQHjSxXHD6cTnPeNUTzaomI14wmXOz-_s7-LzpKV8gOKCyRJJm26_h1fIBrAMjoCt-_dbet-7cH-0E/s16000/radiochar%2012.png">
+  <a class="cabecera-logo" href="#cabecera" aria-label="RadioChar, ir al inicio">
+    <img alt="RadioChar" src="assets/logo-radiochar.svg">
+  </a>
 
   <div class="dj-info">
     <span class="pastilla pastilla-borde"><span class="punto-rojo"></span>En cabina</span>

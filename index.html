@@ -36,7 +36,6 @@
   .dj-presenta,.dj-horario{font-size:clamp(20px,2vw,38px);font-weight:400;line-height:1.25;letter-spacing:-.015em;white-space:nowrap;text-shadow:0 2px 14px rgba(0,0,0,.65)}
   .dj-presenta{margin-top:20px}
   .dj-horario{margin-top:4px}
-  .dj-hora-usuario{margin-top:6px;font-size:clamp(15px,1.3vw,20px);font-weight:300;color:#ddd;text-shadow:0 2px 14px rgba(0,0,0,.8)}
   .dj-subtitulo{display:none}
 
   /* Reproductor abajo a la izquierda */
@@ -365,7 +364,6 @@
     <h1 class="dj-nombre" id="djNombre">Radiochar</h1>
     <div class="dj-presenta" id="djPresenta">Con <em>Radiochar</em></div>
     <div class="dj-horario" id="djHorario">--:-- - --:-- Col/Per/Ecu</div>
-    <div class="dj-hora-usuario" id="djHoraUsuario"></div>
     <div class="dj-subtitulo" id="djSubtitulo">Éxitos de los 80s y 90s</div>
   </div>
 
@@ -529,7 +527,7 @@
   <iframe class="comunidad-chat" id="chat-en-vivo" title="Chat en vivo de Radiochar"></iframe>
 </div>
 <footer class="footer">
-  <p class="footer-texto">Somos La emisora online #1 en Latinoamérica.<br>Transmitiendo 24/7 desde 2011 en HD.</p>
+  <p class="footer-texto">Somos la emisora online #1 en Latinoamérica.<br>Transmitiendo 24/7 desde 2011 en HD.</p>
   <p class="footer-texto footer-texto-menor">© <span id="footer-ano">2026</span> Radiochar. Todos los derechos reservados.</p>
   <p class="footer-texto footer-texto-menor">Powered by <a href="https://www.robinsonchar.online/" target="_blank" rel="noopener">robinsonchar</a></p>
 </footer>
@@ -639,17 +637,6 @@
   }
 
 
-  /* ===== Hora local del usuario, bajo el horario de la franja ===== */
-  (function(){
-    var el = document.getElementById("djHoraUsuario");
-    function pintarHora(){
-      var ahora = new Date();
-      var hora = ahora.toLocaleTimeString("es-CO",{hour:"2-digit",minute:"2-digit",hour12:false});
-      el.textContent = "Tu hora: " + hora;
-    }
-    pintarHora();
-    setInterval(pintarHora, 20000);
-  })();
 
   /* ===== Marquesina: comentario del DJ de cada canción, una sola vez ===== */
   var cacheFrases = {};
@@ -841,7 +828,6 @@
           '<div class="collage-programa">Con <em>' + dj.programa + '</em></div>' +
           '<div class="collage-horario">' + dj.horario + ' Col/Per/Ecu</div>' +
           '<div class="collage-contenido">' + dj.contenido + '</div>' +
-          '<div class="collage-relacion">“' + dj.relacion + '”</div>' +
         '</div></article>';
     }).join("");
   }

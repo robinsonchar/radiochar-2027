@@ -581,9 +581,9 @@
     var el = document.getElementById("djPresenta");
     var maxAncho = window.innerWidth - 128;
     if (esMovil()) maxAncho = window.innerWidth - 44;
-    var tamano = esMovil() ? 17 : Math.min(38, Math.round(window.innerWidth * 0.02));
+    var tamano = esMovil() ? 14 : Math.min(27, Math.round(window.innerWidth * 0.015));
     el.style.fontSize = tamano + "px";
-    while (el.scrollWidth > maxAncho && tamano > 16){
+    while (el.scrollWidth > maxAncho && tamano > 13){
       tamano -= 2;
       el.style.fontSize = tamano + "px";
     }

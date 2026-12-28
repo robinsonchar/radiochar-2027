@@ -679,25 +679,51 @@
 
 
 
-  /* ===== Compartir en redes sociales ===== */
+  /* ===== Compartir la canción al aire en redes sociales ===== */
   (function(){
     var boton = document.getElementById("botonCompartir");
     var panel = document.getElementById("compartirDesplegable");
-    var url = encodeURIComponent(location.origin + location.pathname);
-    var texto = encodeURIComponent("Escucha Radiochar, la emisora online de los 80s y 90s");
-    document.getElementById("compartirFacebook").href = "https://www.facebook.com/sharer/sharer.php?u=" + url;
-    document.getElementById("compartirX").href = "https://twitter.com/intent/tweet?text=" + texto + "&url=" + url;
-    document.getElementById("compartirWhatsapp").href = "https://wa.me/?text=" + texto + "%20" + url;
-    document.getElementById("compartirMessenger").href = "https://www.facebook.com/dialog/send?link=" + url + "&redirect_uri=" + url;
-    document.getElementById("compartirTelegram").href = "https://t.me/share/url?url=" + url + "&text=" + texto;
-    document.getElementById("compartirMessenger").addEventListener("click", function(e){
-      if (navigator.share){
-        e.preventDefault();
-        navigator.share({title:"Radiochar", text:"Escucha Radiochar, la emisora online de los 80s y 90s", url: location.origin + location.pathname}).catch(function(){});
+    function datos(){
+      var titulo = document.getElementById("cancionTitulo").textContent.trim();
+      var artista = document.getElementById("cancionArtista").textContent.trim();
+      var ano = document.getElementById("caratulaAno").textContent.trim();
+      var dj = document.getElementById("djNombre").textContent.trim().replace(/\s+/g," ");
+      var programa = document.getElementById("djPresenta").textContent.trim().replace(/^Con\s+/,"");
+      var texto = "Escucha Radiochar, la emisora online de los 80s y 90s";
+      if (titulo && titulo !== "Conectando…"){
+        texto = "Ahora suena en Radiochar: " + titulo + " — " + artista + (ano ? " (" + ano + ")" : "") +
+                ", con " + dj + " en " + programa + ". Escúchala en vivo:";
       }
+      return {texto: texto};
+    }
+    function actualizar(){
+      var d = datos();
+      var url = encodeURIComponent(location.origin + location.pathname);
+      var texto = encodeURIComponent(d.texto);
+      document.getElementById("compartirFacebook").href = "https://www.facebook.com/sharer/sharer.php?u=" + url + "&quote=" + texto;
+      document.getElementById("compartirX").href = "https://twitter.com/intent/tweet?text=" + texto + "&url=" + url;
+      document.getElementById("compartirWhatsapp").href = "https://wa.me/?text=" + texto + "%20" + url;
+      document.getElementById("compartirMessenger").href = "https://www.facebook.com/dialog/send?link=" + url + "&redirect_uri=" + url;
+      document.getElementById("compartirTelegram").href = "https://t.me/share/url?url=" + url + "&text=" + texto;
+    }
+    actualizar();
+    new MutationObserver(actualizar).observe(document.getElementById("cancionTitulo"), {childList:true, characterData:true, subtree:true});
+    document.getElementById("compartirMessenger").addEventListener("click", function(e){
+      if (!navigator.share) return;
+      e.preventDefault();
+      var base = {title:"Radiochar en vivo", text:datos().texto, url: location.origin + location.pathname};
+      var caratula = document.getElementById("caratula").src;
+      var compartir = function(extra){ navigator.share(Object.assign({}, base, extra || {})).catch(function(){}); };
+      if (caratula && navigator.canShare){
+        fetch(caratula).then(function(r){ return r.blob(); }).then(function(b){
+          var archivo = new File([b], "radiochar-caratula.jpg", {type:b.type || "image/jpeg"});
+          if (navigator.canShare({files:[archivo]})) compartir({files:[archivo]}); else compartir();
+        }).catch(function(){ compartir(); });
+      } else compartir();
     });
     boton.addEventListener("click", function(e){
       e.stopPropagation();
+      actualizar();
       var abierto = panel.classList.toggle("abierto");
       boton.setAttribute("aria-expanded", abierto ? "true" : "false");
     });

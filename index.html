@@ -687,7 +687,7 @@
       var titulo = document.getElementById("cancionTitulo").textContent.trim();
       var artista = document.getElementById("cancionArtista").textContent.trim();
       var ano = document.getElementById("caratulaAno").textContent.trim();
-      var dj = document.getElementById("djNombre").textContent.trim().replace(/\s+/g," ");
+      var dj = document.getElementById("djNombre").innerHTML.replace(/<br\s*\/?>/gi," ").replace(/<[^>]+>/g,"").trim().replace(/\s+/g," ");
       var programa = document.getElementById("djPresenta").textContent.trim().replace(/^Con\s+/,"");
       var texto = "Escucha Radiochar, la emisora online de los 80s y 90s";
       if (titulo && titulo !== "Conectando…"){

@@ -486,7 +486,7 @@
     <span class="ultimas-etiqueta"><span class="punto-rojo"></span>Efemérides musicales</span>
     <h2>Un día <em>como hoy</em></h2>
     <div class="sabias-tarjeta">
-      <div class="undia-fecha" id="undia-fecha">--<span>/</span>--</div>
+      <img class="sabias-portada" id="undia-foto" alt="Fotografía de la efeméride musical de hoy">
       <div>
         <div class="sabias-cancion" id="undia-titulo">Cargando la efeméride de hoy…</div>
         <p class="undia-texto" id="undia-texto"></p>
@@ -672,7 +672,6 @@
     var partes = new Intl.DateTimeFormat("en-CA",{timeZone:"America/Bogota",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).split("-");
     var mm = partes[1], dd = partes[2];
     var meses = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
-    document.getElementById("undia-fecha").innerHTML = parseInt(dd,10) + "<span>/</span>" + mm;
     var MUSICA = /cantante|músico|música|musical|banda|álbum|canción|sencillo|guitarrista|baterista|compositor|rapero|vocalista|concierto|rock|pop/i;
     function esMusica(e){ return MUSICA.test(e.text || ""); }
     function puntaje(e){
@@ -710,6 +709,9 @@
         if (tipo === "fallecimiento") texto = "Muere " + texto;
         texto = texto.charAt(0).toUpperCase() + texto.slice(1);
         document.getElementById("undia-texto").textContent = texto;
+        var foto = document.getElementById("undia-foto");
+        var imagen = (pagina.originalimage && pagina.originalimage.source) || (pagina.thumbnail && pagina.thumbnail.source);
+        if (imagen){ foto.src = imagen; foto.alt = titulo || "Fotografía de la efeméride musical de hoy"; }
         var fuente = document.getElementById("undia-fuente");
         if (pagina.content_urls && pagina.content_urls.desktop){
           fuente.href = pagina.content_urls.desktop.page;

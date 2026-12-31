@@ -649,7 +649,7 @@
   setInterval(revisarFranja, 60000);
   var temporizadorRotacion = null;
   function rotarImagen(){
-    indiceImagen = indiceImagen % 3 + 1;
+    indiceImagen = indiceImagen % 6 + 1;
     if (djEnPantalla) mostrarImagen(djEnPantalla, indiceImagen);
     reiniciarTemporizador();
   }

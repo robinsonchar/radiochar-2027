@@ -600,7 +600,8 @@
   }
 
   var fondos = document.querySelectorAll(".cabecera-fondo");
-  var capaActiva = 0, indiceImagen = 1, djEnPantalla = null;
+  var capaActiva = 0, indiceImagen = Math.floor(Math.random()*6)+1, djEnPantalla = null;
+  function imagenAleatoria(actual){ var n; do { n = Math.floor(Math.random()*6)+1; } while (n === actual); return n; }
 
   function mostrarImagen(dj, n){
     var siguiente = 1 - capaActiva;
@@ -640,7 +641,7 @@
     var dj = djActual();
     if (!djEnPantalla || dj.id !== djEnPantalla.id){
       djEnPantalla = dj;
-      indiceImagen = 1;
+      indiceImagen = imagenAleatoria(0);
       pintarDJ(dj);
       mostrarImagen(dj, indiceImagen);
     }
@@ -649,7 +650,7 @@
   setInterval(revisarFranja, 60000);
   var temporizadorRotacion = null;
   function rotarImagen(){
-    indiceImagen = indiceImagen % 6 + 1;
+    indiceImagen = imagenAleatoria(indiceImagen);
     if (djEnPantalla) mostrarImagen(djEnPantalla, indiceImagen);
     reiniciarTemporizador();
   }
